@@ -277,8 +277,8 @@ $("make-image").onclick = async () => {
     const canShare = !!navigator.canShare?.({ files: [file] });
     toPhotos = IOS && canShare;
     $("download").textContent = toPhotos ? "写真に保存" : "画像を保存する";
-    $("share").hidden = !canShare || toPhotos;                 // iPhoneでは「写真に保存」が同じ共有メニューを開く
-    note(sharesToX() ? "「Xに投稿」を押してXを選ぶと、画像とハッシュタグが入るよ" : "「Xに投稿」を押すと画像がコピーされるので、投稿画面で貼り付けてね");
+    $("share").hidden = !canShare;
+    note("「Xに投稿」を押すと画像がコピーされるので、投稿画面で貼り付けてね");
     stop(); $("image-dialog").showModal();
   } catch { toast("画像にできませんでした。もう一度押してね"); }
   finally { b.disabled = false; b.textContent = "画像にする"; }
@@ -286,26 +286,25 @@ $("make-image").onclick = async () => {
 const note = (text) => { $("image-note").textContent = text; };
 // 自動で入れるのはハッシュタグ（例：#Hearts2Heartsティアリスト）とリンクだけ。文章は本人が書く
 const postText = () => `#${group.name.replace(/[^\p{L}\p{N}_]/gu, "")}ティアリスト\n${new URL(`?g=${group.id}`, location.href)}`;
-// スマホは共有メニューからXへ、画像とハッシュタグをまとめて渡せる
-const sharesToX = () => matchMedia("(pointer: coarse)").matches && !!navigator.canShare?.({ files: [file], text: postText() });
 const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
-$("share").onclick = () => share({ files: [file] });
+// 共有メニューを通すと、画像・ハッシュタグ・リンクをまとめて渡せる
+$("share").onclick = () => share({ files: [file], text: postText() });
 // iPhoneは普通に保存するとファイルアプリに入るので、共有メニューの「画像を保存」で写真アプリに入れてもらう
 $("download").onclick = (e) => {
   if (!toPhotos) return;
   e.preventDefault(); note("メニューの「画像を保存」を押すと、写真アプリに入るよ"); share({ files: [file] });
 };
-// パソコンは投稿画面に画像を自動で付けられないので、画像をコピーしてから開く
+// Xを直接開く。この開き方では画像を付けられないので、先に画像をコピーしておく
 $("post-x").onclick = async () => {
-  if (sharesToX()) return share({ files: [file], text: postText() });
   let copied = false;
   try {
     const write = navigator.clipboard.write([new ClipboardItem({ "image/png": file })]).then(() => (copied = true));
-    await Promise.race([write, new Promise((r) => setTimeout(r, 800))]);   // 待ちすぎると投稿画面を開けなくなる
+    await Promise.race([write, new Promise((r) => setTimeout(r, 500))]);   // 待ちすぎると投稿画面を開けなくなる
   } catch {}
-  const opened = window.open(`https://x.com/intent/post?text=${encodeURIComponent(postText())}`, "_blank");
+  const link = `https://x.com/intent/post?text=${encodeURIComponent(postText())}`, opened = window.open(link, "_blank");
   if (opened) opened.opener = null;
-  note(!opened ? "投稿画面を開けませんでした。もう一度押してね" : copied ? "画像をコピーしたよ。Xの投稿画面で貼り付けてね" : "画像はコピーできませんでした。保存してXで付けてね");
+  note(copied ? "画像をコピーしたよ。Xの投稿画面で貼り付けてね" : "画像はコピーできませんでした。保存してXで付けてね");
+  if (!opened) location.href = link;                          // 新しいタブを止められたら、このページのまま開く
 };
 $("dialog-close").onclick = () => $("image-dialog").close();
 
