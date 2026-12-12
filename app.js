@@ -284,8 +284,8 @@ $("make-image").onclick = async () => {
   finally { b.disabled = false; b.textContent = "画像にする"; }
 };
 const note = (text) => { $("image-note").textContent = text; };
-// 自動で入れるのはハッシュタグだけ（例：#Hearts2Heartsティアリスト）。文章は本人が書く
-const postText = () => `#${group.name.replace(/[^\p{L}\p{N}_]/gu, "")}ティアリスト`;
+// 自動で入れるのはハッシュタグ（例：#Hearts2Heartsティアリスト）とリンクだけ。文章は本人が書く
+const postText = () => `#${group.name.replace(/[^\p{L}\p{N}_]/gu, "")}ティアリスト\n${new URL(`?g=${group.id}`, location.href)}`;
 // スマホは共有メニューからXへ、画像とハッシュタグをまとめて渡せる
 const sharesToX = () => matchMedia("(pointer: coarse)").matches && !!navigator.canShare?.({ files: [file], text: postText() });
 const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
