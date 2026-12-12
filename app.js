@@ -1,0 +1,276 @@
+import { drawTile, loadArt, drawHeart, TIERS, TIER_COLORS, HEART_PATH, RATIO } from "./draw.js";
+
+const $ = (id) => document.getElementById(id);
+const group = await (await fetch("data/hearts2hearts.json")).json();
+const songs = new Map(group.songs.map((s) => [s.id, s]));
+const fullTitle = (s) => s.title + (s.version ? `（${s.version}）` : "");
+
+/* ---------- 保存 ---------- */
+const KEY = `tier:${group.id}`;
+const blank = () => ({ versions: false, tiers: Object.fromEntries(TIERS.map((t) => [t, []])) });
+let state = load();
+function load() {
+  const s = blank();
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    const used = new Set();
+    s.versions = !!saved?.versions;
+    for (const t of TIERS) for (const id of saved?.tiers?.[t] ?? [])
+      if (songs.has(id) && !used.has(id)) { used.add(id); s.tiers[t].push(id); }
+  } catch { /* 壊れていたら最初から */ }
+  return s;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { toast("この画面では保存できません"); } }
+
+const visible = (id) => state.versions || !songs.get(id).version;
+const tierOf = (id) => TIERS.find((t) => state.tiers[t].includes(id)) ?? "pool";
+const pool = () => group.songs.filter((s) => visible(s.id) && tierOf(s.id) === "pool").map((s) => s.id);
+
+function place(id, tier, beforeId = null) {
+  if (beforeId === id) return;
+  for (const t of TIERS) state.tiers[t] = state.tiers[t].filter((x) => x !== id);
+  if (tier !== "pool") {
+    const list = state.tiers[tier];
+    const i = beforeId ? list.indexOf(beforeId) : -1;
+    list.splice(i < 0 ? list.length : i, 0, id);
+  }
+  save();
+}
+
+/* ---------- 表示 ---------- */
+const heartHTML = (t) => `<span class="heart"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="${HEART_PATH}" fill="${TIER_COLORS[t][0]}"/></svg><b style="color:${TIER_COLORS[t][1]}">${t}</b></span>`;
+$("group-name").textContent = group.name;
+$("tiers").innerHTML = TIERS.map((t) => `<div class="row" data-tier="${t}"><div class="label">${heartHTML(t)}</div><div class="slot"></div></div>`).join("");
+$("panel-tiers").innerHTML = TIERS.map((t) => `<button data-put="${t}" aria-label="${t}に置く">${heartHTML(t)}</button>`).join("");
+
+function makeCanvas(song, w) {
+  const c = document.createElement("canvas");
+  const scale = Math.min(3, window.devicePixelRatio || 1);
+  c.width = Math.round(w * scale); c.height = Math.round(w * RATIO * scale);
+  const paint = (img) => drawTile(c.getContext("2d"), 0, 0, c.width, song, img);
+  paint(null);
+  loadArt(song).then(paint, () => {});
+  return c;
+}
+const tiles = new Map();
+function tile(id) {
+  if (!tiles.has(id)) {
+    const b = document.createElement("button");
+    b.className = "tile"; b.dataset.id = id;
+    b.setAttribute("aria-label", fullTitle(songs.get(id)));
+    b.append(makeCanvas(songs.get(id), 92));
+    tiles.set(id, b);
+  }
+  return tiles.get(id);
+}
+
+let selected = null;
+function render() {
+  const focusId = document.activeElement?.dataset?.id;
+  for (const t of TIERS) document.querySelector(`.row[data-tier=${t}] .slot`).replaceChildren(...state.tiers[t].filter(visible).map(tile));
+  const rest = pool();
+  const scroll = $("pool").scrollLeft;
+  $("pool").replaceChildren(...rest.map(tile));
+  $("pool").scrollLeft = scroll;
+  for (const [id, b] of tiles) b.setAttribute("aria-pressed", id === selected);
+  $("show-versions").checked = state.versions;
+  $("dock-hint").textContent = `あと${rest.length}曲。タップするか、長押しして動かす`;
+  $("dock").hidden = !!selected || !rest.length;
+  $("panel").hidden = !selected;
+  if (focusId && tiles.get(focusId)?.isConnected) tiles.get(focusId).focus({ preventScroll: true });
+  if (selected) renderPanel();
+}
+let panelId = null;
+function renderPanel() {
+  const s = songs.get(selected), t = tierOf(selected);
+  if (panelId !== selected) { $("panel-tile").replaceChildren(makeCanvas(s, 84)); panelId = selected; }
+  $("panel-title").textContent = fullTitle(s);
+  $("panel-release").textContent = `${s.release}（${s.date.slice(0, 4)}年）`;
+  $("panel-link").href = s.link;
+  $("play").hidden = !s.preview;
+  for (const b of $("panel-tiers").children) b.setAttribute("aria-pressed", b.dataset.put === t);
+  $("panel-move").hidden = t === "pool";
+}
+
+/* ---------- 選んで置く ---------- */
+function select(id) {
+  const wasPlaying = !audio.paused;
+  if (id !== selected) stop();
+  selected = id; render();
+  if (id) { if (wasPlaying) play(); tiles.get(id).scrollIntoView({ block: "nearest" }); }
+}
+$("panel-close").onclick = () => select(null);
+$("panel-tiers").onclick = (e) => {
+  const to = e.target.closest("[data-put]")?.dataset.put;
+  if (!to || to === tierOf(selected)) return;
+  const from = tierOf(selected), before = pool(), i = before.indexOf(selected);
+  place(selected, to);
+  if (from !== "pool") return render();
+  const rest = pool();               // 続けて次の曲へ
+  if (!rest.length) toast("全部置けた！画像にしてシェアしよう");
+  select(rest[i] ?? rest[0] ?? null);
+};
+function shift(d) {
+  const t = tierOf(selected), list = state.tiers[t].filter(visible), i = list.indexOf(selected);
+  if (i + d < 0 || i + d >= list.length) return;
+  place(selected, t, d < 0 ? list[i - 1] : list[i + 2] ?? null);
+  render();
+}
+$("move-prev").onclick = () => shift(-1);
+$("move-next").onclick = () => shift(1);
+$("remove").onclick = () => { place(selected, "pool"); select(null); };
+$("show-versions").onchange = (e) => {
+  state.versions = e.target.checked; save();
+  if (selected && !visible(selected)) select(null); else render();
+};
+$("reset").onclick = () => {
+  if (!confirm("置いた曲を全部戻します。いいですか？")) return;
+  for (const t of TIERS) state.tiers[t] = [];
+  save(); select(null);
+};
+
+/* ---------- 試聴 ---------- */
+const audio = $("audio");
+async function play() {
+  const s = songs.get(selected);
+  audio.src = s.preview;
+  try { await audio.play(); }
+  catch (e) {
+    if (e.name === "AbortError" || selected !== s.id) return;
+    try {                            // 試聴の場所が変わっていたら取り直す
+      const r = await (await fetch(`https://itunes.apple.com/lookup?id=${s.id}&country=jp`)).json();
+      if (selected !== s.id) return;
+      s.preview = r.results[0].previewUrl; audio.src = s.preview; await audio.play();
+    } catch { toast("試聴できませんでした"); }
+  }
+}
+function stop() { audio.pause(); }
+$("play").onclick = () => (audio.paused ? play() : stop());
+for (const ev of ["play", "pause", "ended"]) audio.addEventListener(ev, () => { $("play").textContent = audio.paused ? "試聴する" : "止める"; });
+
+/* ---------- 指・マウスで動かす ---------- */
+let drag = null, justDragged = false;
+document.addEventListener("pointerdown", (e) => {
+  const el = e.target.closest(".tile");
+  justDragged = false;
+  if (!el || e.button || drag) return;
+  drag = { id: el.dataset.id, el, pointer: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, on: false };
+  if (e.pointerType !== "mouse") drag.timer = setTimeout(lift, 220);
+  else e.preventDefault();
+});
+function lift() {
+  if (!drag) return;
+  drag.on = true;
+  drag.ghost = makeCanvas(songs.get(drag.id), 92);
+  drag.ghost.className = "ghost";
+  document.body.append(drag.ghost);
+  drag.el.classList.add("lifted");
+  navigator.vibrate?.(10);
+  hover(); requestAnimationFrame(edgeScroll);
+}
+function clearMarks() {
+  document.querySelectorAll(".over,.before,.after").forEach((n) => n.classList.remove("over", "before", "after"));
+}
+function hover() {
+  const { x, y, ghost } = drag;
+  ghost.style.transform = `translate(${x - ghost.offsetWidth / 2}px, ${y - ghost.offsetHeight * 0.75}px)`;
+  clearMarks();
+  const under = document.elementFromPoint(x, y);
+  const row = under?.closest(".row"), inDock = under?.closest("#dock");
+  drag.to = row ? row.dataset.tier : inDock ? "pool" : null;
+  drag.before = null;
+  if (inDock) $("dock").classList.add("over");
+  if (!row) return;
+  row.classList.add("over");
+  const list = [...row.querySelectorAll(".tile")].filter((n) => n !== drag.el);
+  const next = list.find((n) => { const r = n.getBoundingClientRect(); return y < r.top || (y <= r.bottom + 4 && x < r.left + r.width / 2); });
+  if (next) { drag.before = next.dataset.id; next.classList.add("before"); }
+  else list.at(-1)?.classList.add("after");
+}
+function edgeScroll() {
+  if (!drag?.on) return;
+  const r = $("board").getBoundingClientRect(), old = $("board").scrollTop;
+  if (drag.y < r.top + 36) $("board").scrollTop -= 7;
+  else if (drag.y > r.bottom - 36 && drag.y < r.bottom) $("board").scrollTop += 7;
+  if ($("board").scrollTop !== old) hover();
+  requestAnimationFrame(edgeScroll);
+}
+document.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerId !== drag.pointer) return;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.on) return hover();
+  if (Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) > 7) e.pointerType === "mouse" ? lift() : endDrag(false);
+});
+function endDrag(drop) {
+  if (!drag) return;
+  const d = drag; drag = null;
+  clearTimeout(d.timer);
+  if (!d.on) return;
+  justDragged = true;
+  d.ghost.remove(); d.el.classList.remove("lifted"); clearMarks();
+  if (drop && d.to) { place(d.id, d.to, d.before); render(); }
+}
+document.addEventListener("pointerup", (e) => { if (drag?.pointer === e.pointerId) endDrag(true); });
+document.addEventListener("pointercancel", (e) => { if (drag?.pointer === e.pointerId) endDrag(false); });
+document.addEventListener("touchmove", (e) => { if (drag?.on) e.preventDefault(); }, { passive: false });
+document.addEventListener("contextmenu", (e) => { if (e.target.closest(".tile")) e.preventDefault(); });
+document.addEventListener("click", (e) => {
+  const el = e.target.closest(".tile");
+  if (justDragged) { justDragged = false; return; }
+  if (el) select(el.dataset.id === selected ? null : el.dataset.id);
+});
+
+/* ---------- 画像にする ---------- */
+async function makeImage() {
+  const W = 1200, pad = 30, label = 150, w = 160, gap = 12, per = Math.floor((W - pad * 2 - label) / (w + gap)), h = w * RATIO;
+  const rows = TIERS.map((t) => ({ t, ids: state.tiers[t].filter(visible) }));
+  const height = (r) => Math.max(1, Math.ceil(r.ids.length / per)) * (h + gap) + gap;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = Math.round(130 + rows.reduce((a, r) => a + height(r) + 10, 0) + 20);
+  const x = c.getContext("2d");
+  x.fillStyle = "#A9DDF7"; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = "#17246B"; x.textBaseline = "middle";
+  x.font = '700 62px "Fredoka"'; x.fillText(group.name, pad, 68);
+  const nameW = x.measureText(group.name).width;
+  x.font = '900 38px "Zen Maru Gothic", sans-serif'; x.fillText("ティア表", pad + nameW + 22, 70);
+  let y = 130, failed = 0;
+  for (const r of rows) {
+    const rh = height(r);
+    x.fillStyle = "#E9F7FE"; x.beginPath(); x.roundRect(pad, y, W - pad * 2, rh, 26); x.fill();
+    drawHeart(x, pad + label / 2, y + rh / 2, 108, r.t);
+    for (const [i, id] of r.ids.entries()) {
+      const s = songs.get(id), img = await loadArt(s).catch(() => (failed++, null));
+      drawTile(x, pad + label + (i % per) * (w + gap), y + gap + Math.floor(i / per) * (h + gap), w, s, img, 14);
+    }
+    y += rh + 10;
+  }
+  if (failed) toast(`ジャケットが${failed}枚読み込めませんでした`);
+  return new Promise((ok, ng) => c.toBlob((b) => (b ? ok(b) : ng(new Error("blob"))), "image/png"));
+}
+let file = null, url = null;
+$("make-image").onclick = async () => {
+  if (!TIERS.some((t) => state.tiers[t].some(visible))) return toast("先に曲を1つ以上置いてね");
+  const b = $("make-image"); b.disabled = true; b.textContent = "作っています";
+  try {
+    const blob = await makeImage();
+    file = new File([blob], `${group.id}-tier.png`, { type: "image/png" });
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(blob);
+    $("result").src = url; $("download").href = url; $("download").download = file.name;
+    $("share").hidden = !navigator.canShare?.({ files: [file] });
+    stop(); $("image-dialog").showModal();
+  } catch { toast("画像にできませんでした。もう一度押してね"); }
+  finally { b.disabled = false; b.textContent = "画像にする"; }
+};
+$("share").onclick = () => navigator.share({ files: [file], text: `${group.name}のティア表を作ったよ` })
+  .catch((e) => { if (e.name !== "AbortError") toast("シェアできませんでした。画像を保存してね"); });
+$("dialog-close").onclick = () => $("image-dialog").close();
+
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text; $("toast").classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
+}
+
+await Promise.race([document.fonts.load('700 40px "Fredoka"'), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+render();
