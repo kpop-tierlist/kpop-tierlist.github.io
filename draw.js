@@ -1,10 +1,11 @@
-// 曲のカードとハート。画面と書き出し画像で同じ絵を使う。
+import { THEMES } from "./themes.js";
+// 曲のカードと段の印。画面と書き出し画像で同じ絵を使う。
 export const TIERS = ["S", "A", "B", "C", "D"];
-export const TIER_COLORS = { S: ["#FF4F93", "#fff"], A: ["#FFB3D1", "#17246B"], B: ["#FFE23D", "#17246B"], C: ["#7CC8F2", "#17246B"], D: ["#17246B", "#fff"] };
-export const HEART_PATH = "M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z";
 export const RATIO = 1.3;
 const ART = 0.76;                    // カードの上側、ジャケットの高さ（幅に対して）
-const font = (size) => `700 ${size}px "Fredoka", "Hiragino Maru Gothic ProN", sans-serif`;
+export let theme = THEMES.hearts2hearts;
+export const useTheme = (id) => (theme = THEMES[id]);
+export const font = (size) => theme.font.replace("{}", size);
 
 const arts = new Map();
 export function loadArt(song) {
@@ -19,11 +20,18 @@ export function loadArt(song) {
   return arts.get(song.art);
 }
 
-export function drawHeart(x, cx, cy, w, tier) {
+export function markSVG(tier) {
+  const [fill] = theme.tiers[tier], { path, shine } = theme.shape;
+  return `<svg viewBox="0 0 100 92" aria-hidden="true"><path d="${path}" fill="${fill}"/>${shine.map(([d, v]) => `<path d="${d}" fill="${v > 0 ? "#fff" : "#000"}" opacity="${Math.abs(v)}"/>`).join("")}</svg>`;
+}
+export function drawMark(x, cx, cy, w, tier) {
+  const [fill, ink] = theme.tiers[tier], { path, shine, letterY } = theme.shape;
   x.save(); x.translate(cx - w / 2, cy - w * 0.46); x.scale(w / 100, w / 100);
-  x.fillStyle = TIER_COLORS[tier][0]; x.fill(new Path2D(HEART_PATH)); x.restore();
-  x.save(); x.fillStyle = TIER_COLORS[tier][1]; x.textAlign = "center"; x.textBaseline = "alphabetic";
-  x.font = font(w * 0.46); x.fillText(tier, cx, cy + w * 0.13); x.restore();
+  x.fillStyle = fill; x.fill(new Path2D(path));
+  for (const [d, v] of shine) { x.globalAlpha = Math.abs(v); x.fillStyle = v > 0 ? "#fff" : "#000"; x.fill(new Path2D(d)); }
+  x.restore();
+  x.save(); x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.font = font(w * theme.letter); x.fillText(tier, cx, cy + w * letterY); x.restore();
 }
 
 // 単語の区切りで1〜4行に分ける全パターン
@@ -36,9 +44,7 @@ function splits(words) {
   }
   return out;
 }
-const LEAD = 1.06;
 // 全部の行を同じ大きさにする。曲どうしもそろうように上限をつける（カードの幅に対する割合）
-const MAX_SIZE = 0.2, MAX_SIZE_VERSION = 0.15;
 function fit(x, song, W, H, max) {
   x.font = font(100);
   const heads = splits(song.title.split(" "));
@@ -47,7 +53,7 @@ function fit(x, song, W, H, max) {
   for (const head of heads) for (const tail of tails) {
     const lines = [...head, ...tail];
     const widest = Math.max(...lines.map((l) => x.measureText(l).width));
-    const size = Math.min((W / widest) * 100, H / (lines.length * LEAD), max);
+    const size = Math.min((W / widest) * 100, H / (lines.length * theme.lead), max);
     if (!best || size > best.size) best = { lines, size };
   }
   return best;
@@ -58,12 +64,17 @@ export function drawTile(x, left, top, w, song, img, r = 0) {
   x.save();
   x.beginPath(); x.roundRect(left, top, w, h, r); x.clip();
   x.fillStyle = song.bg; x.fillRect(left, top, w, h);
-  if (img) x.drawImage(img, 0, img.height * 0.06, img.width, img.height * ART, left, top, w, artH);
+  if (img) x.drawImage(img, 0, img.height * song.crop, img.width, img.height * ART, left, top, w, artH);
   x.fillStyle = song.ink; x.textAlign = "center"; x.textBaseline = "alphabetic";
   const W = w - pad * 2, H = bandH - pad * 1.4, cx = left + w / 2;
-  const { lines, size } = fit(x, song, W, H, w * (song.version ? MAX_SIZE_VERSION : MAX_SIZE)), step = size * LEAD;
-  const y = top + artH + (bandH - step * lines.length) / 2;
+  // ソロ曲は、曲名の下にメンバー名を括弧つきで小さく入れる
+  const member = song.member ? `(${song.member})` : "";
+  let small = 0;
+  if (member) { x.font = font(100); small = Math.min(w * 0.1, (W / x.measureText(member).width) * 100); }
+  const { lines, size } = fit(x, song, W, H - small * 1.2, w * (song.version ? theme.maxSmall : theme.max)), step = size * theme.lead;
+  const y = top + artH + (bandH - step * lines.length - small * 1.2) / 2;
   x.font = font(size);
   lines.forEach((line, i) => x.fillText(line, cx, y + step * (i + 0.8)));
+  if (member) { x.font = font(small); x.fillText(member, cx, y + step * lines.length + small); }
   x.restore();
 }

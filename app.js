@@ -1,9 +1,12 @@
-import { drawTile, loadArt, drawHeart, TIERS, TIER_COLORS, HEART_PATH, RATIO } from "./draw.js";
+import { drawTile, loadArt, drawMark, markSVG, font, useTheme, TIERS, RATIO } from "./draw.js";
+import { THEMES } from "./themes.js";
 
 const $ = (id) => document.getElementById(id);
-const group = await (await fetch("data/hearts2hearts.json")).json();
+const groupId = document.documentElement.dataset.group;   // index.html の先頭で決まる
+const theme = useTheme(groupId);
+const group = await (await fetch(`data/${groupId}.json`)).json();
 const songs = new Map(group.songs.map((s) => [s.id, s]));
-const fullTitle = (s) => s.title + (s.version ? `（${s.version}）` : "");
+const fullTitle = (s) => s.title + (s.version || s.member ? `（${s.version || s.member}）` : "");
 
 /* ---------- 保存 ---------- */
 const KEY = `tier:${group.id}`;
@@ -38,10 +41,14 @@ function place(id, tier, beforeId = null) {
 }
 
 /* ---------- 表示 ---------- */
-const heartHTML = (t) => `<span class="heart"><svg viewBox="0 0 100 92" aria-hidden="true"><path d="${HEART_PATH}" fill="${TIER_COLORS[t][0]}"/></svg><b style="color:${TIER_COLORS[t][1]}">${t}</b></span>`;
+const markHTML = (t) => `<span class="mark">${markSVG(t)}<b style="color:${theme.tiers[t][1]}">${t}</b></span>`;
 $("group-name").textContent = group.name;
-$("tiers").innerHTML = TIERS.map((t) => `<div class="row" data-tier="${t}"><div class="label">${heartHTML(t)}</div><div class="slot"></div></div>`).join("");
-$("panel-tiers").innerHTML = TIERS.map((t) => `<button data-put="${t}" aria-label="${t}に置く">${heartHTML(t)}</button>`).join("");
+document.title = `${group.name} ティア表`;
+$("group-select").innerHTML = Object.entries(THEMES).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
+$("group-select").value = groupId;
+$("group-select").onchange = (e) => { location.search = `?g=${e.target.value}`; };
+$("tiers").innerHTML = TIERS.map((t) => `<div class="row" data-tier="${t}"><div class="label">${markHTML(t)}</div><div class="slot"></div></div>`).join("");
+$("panel-tiers").innerHTML = TIERS.map((t) => `<button data-put="${t}" aria-label="${t}に置く">${markHTML(t)}</button>`).join("");
 
 function makeCanvas(song, w) {
   const c = document.createElement("canvas");
@@ -206,7 +213,7 @@ function endDrag(drop) {
   const d = drag; drag = null;
   clearTimeout(d.timer);
   if (!d.on) return;
-  justDragged = true;
+  justDragged = true; setTimeout(() => { justDragged = false; }, 50);
   d.ghost.remove(); d.el.classList.remove("lifted"); clearMarks();
   if (drop && d.to) { place(d.id, d.to, d.before); render(); }
 }
@@ -222,22 +229,31 @@ document.addEventListener("click", (e) => {
 
 /* ---------- 画像にする ---------- */
 async function makeImage() {
-  const W = 1200, pad = 30, label = 150, w = 160, gap = 12, per = Math.floor((W - pad * 2 - label) / (w + gap)), h = w * RATIO;
+  const pad = 30, label = 150, w = 160, gap = 12, h = w * RATIO;
   const rows = TIERS.map((t) => ({ t, ids: state.tiers[t].filter(visible) }));
+  // 曲が多いときは横に並べる数を増やして、縦に長くなりすぎないようにする
+  let per = 5, W, H;
   const height = (r) => Math.max(1, Math.ceil(r.ids.length / per)) * (h + gap) + gap;
+  for (; ; per++) {
+    W = pad * 2 + label + per * (w + gap);
+    H = 130 + rows.reduce((a, r) => a + height(r) + 10, 0) + 20;
+    if (H <= W * 1.3 || per >= 14) break;
+  }
   const c = document.createElement("canvas");
-  c.width = W; c.height = Math.round(130 + rows.reduce((a, r) => a + height(r) + 10, 0) + 20);
+  c.width = W; c.height = Math.round(H);
   const x = c.getContext("2d");
-  x.fillStyle = "#A9DDF7"; x.fillRect(0, 0, c.width, c.height);
-  x.fillStyle = "#17246B"; x.textBaseline = "middle";
-  x.font = '700 62px "Fredoka"'; x.fillText(group.name, pad, 68);
+  const bg = x.createLinearGradient(0, 0, W, c.height);
+  theme.bg.forEach((color, i) => bg.addColorStop(theme.bg.length > 1 ? i / (theme.bg.length - 1) : 0, color));
+  x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = theme.ink; x.textBaseline = "middle";
+  x.font = font(theme.nameSize); x.fillText(group.name, pad, 68);
   const nameW = x.measureText(group.name).width;
-  x.font = '900 38px "Zen Maru Gothic", sans-serif'; x.fillText("ティア表", pad + nameW + 22, 70);
+  x.font = theme.jp; x.fillText("ティア表", pad + nameW + 22, 70);
   let y = 130, failed = 0;
   for (const r of rows) {
     const rh = height(r);
-    x.fillStyle = "#E9F7FE"; x.beginPath(); x.roundRect(pad, y, W - pad * 2, rh, 26); x.fill();
-    drawHeart(x, pad + label / 2, y + rh / 2, 108, r.t);
+    x.fillStyle = theme.row; x.beginPath(); x.roundRect(pad, y, W - pad * 2, rh, 26); x.fill();
+    drawMark(x, pad + label / 2, y + rh / 2, 108, r.t);
     for (const [i, id] of r.ids.entries()) {
       const s = songs.get(id), img = await loadArt(s).catch(() => (failed++, null));
       drawTile(x, pad + label + (i % per) * (w + gap), y + gap + Math.floor(i / per) * (h + gap), w, s, img, 14);
@@ -272,5 +288,5 @@ function toast(text) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
 }
 
-await Promise.race([document.fonts.load('700 40px "Fredoka"'), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+await Promise.race([document.fonts.load(font(40)), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
 render();

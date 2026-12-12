@@ -3,18 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hearts2Hearts ティア表</title>
-<meta name="description" content="Hearts2Heartsの曲をS〜Dに並べて、画像でシェアできるティア表。収録曲も全部入り。">
+<title>K-POP ティア表</title>
+<meta name="description" content="K-POPの曲をグループごとにS〜Dに並べて、画像でシェアできるティア表。収録曲も全部入り。">
 <meta name="theme-color" content="#A9DDF7">
+<script>
+  // どのグループを開くか：リンクの ?g= → 前に開いたグループ → Hearts2Hearts
+  (function () {
+    var colors = { hearts2hearts: "#A9DDF7", ive: "#A8062C" }, g = new URLSearchParams(location.search).get("g");
+    try { g = colors[g] ? g : localStorage.getItem("tier-group"); } catch (e) {}
+    if (!colors[g]) g = "hearts2hearts";
+    try { localStorage.setItem("tier-group", g); } catch (e) {}
+    document.documentElement.dataset.group = g;
+    document.querySelector("meta[name=theme-color]").content = colors[g];
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path fill='%23FF4F93' d='M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Old+Mincho:wght@700;900&family=Playfair+Display:wght@900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <h1><span id="group-name">Hearts2Hearts</span> <small>ティア表</small></h1>
+  <div class="group">
+    <h1><span id="group-name"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> <small>ティア表</small></h1>
+    <select id="group-select" aria-label="グループを選ぶ"></select>
+  </div>
   <button id="make-image" class="primary">画像にする</button>
 </header>
 
