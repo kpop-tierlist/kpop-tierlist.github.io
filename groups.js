@@ -159,7 +159,7 @@ window.GROUPS = {
     },
   },
   kiiikiii: { name: "KiiiKiii", team: "girls", tile: ["#E4F26B", "#1E2A10"], logo: ["logos/kiiikiii.svg", 2.964] },   // 準備中（look を入れると開けるようになる）
-  alphadriveone: { name: "ALPHA DRIVE ONE", team: "boys", tile: ["#7A1020", "#FFF1E4"], logo: ["logos/alphadriveone.svg", 9.071] },   // 準備中（look を入れると開けるようになる）
+  alphadriveone: { name: "ALPHA DRIVE ONE", team: "boys", tile: ["#7A1020", "#FFF1E4"], logo: ["logos/alphadriveone.svg?v=2", 2.902] },   // 準備中（look を入れると開けるようになる）
 };
 
 // 古いリンクから来た人の表を引き継ぐ（#move= に入っている）。こちらで作った表があれば、そのまま残す
