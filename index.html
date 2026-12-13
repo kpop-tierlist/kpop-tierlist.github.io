@@ -111,5 +111,10 @@
 <script type="module">
   import(document.documentElement.dataset.view === "home" ? "./home.js?v=14" : "./app.js?v=14");
 </script>
+<!-- アクセス数（GoatCounter）。どのグループの表かだけを数える -->
+<script>
+window.goatcounter = { path: () => { const g = new URLSearchParams(location.search).get("g"); return g && Object.hasOwn(GROUPS, g) ? "/?g=" + g : "/"; } };
+</script>
+<script data-goatcounter="https://kpop-tierlist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
