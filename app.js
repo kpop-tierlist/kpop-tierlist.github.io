@@ -1,16 +1,15 @@
-import { drawTile, loadArt, drawMark, markSVG, font, useTheme, TIERS, RATIO } from "./draw.js";
-import { THEMES } from "./themes.js";
+import { drawTile, loadArt, drawMark, markSVG, font, theme, TIERS, RATIO } from "./draw.js";
 
 const $ = (id) => document.getElementById(id);
-const groupId = document.documentElement.dataset.group;   // index.html の先頭で決まる
-const theme = useTheme(groupId);
+const groupId = document.documentElement.dataset.group;   // groups.js で決まる
+const [logoSrc, logoRatio] = GROUPS[groupId].logo;
 const group = await (await fetch(`data/${groupId}.json`)).json();
 const songs = new Map(group.songs.map((s) => [s.id, s]));
 const fullTitle = (s) => s.title + (s.version || s.member ? `（${s.version || s.member}）` : "");
 
 /* ---------- 保存 ---------- */
 const KEY = `tier:${group.id}`;
-const blank = () => ({ versions: false, tiers: Object.fromEntries(TIERS.map((t) => [t, []])) });
+const blank = () => ({ scope: "all", versions: false, tiers: Object.fromEntries(TIERS.map((t) => [t, []])) });
 let state = load();
 function load() {
   const s = blank();
@@ -18,6 +17,7 @@ function load() {
     const saved = JSON.parse(localStorage.getItem(KEY));
     const used = new Set();
     s.versions = !!saved?.versions;
+    if (saved?.scope === "main") s.scope = "main";
     for (const t of TIERS) for (const id of saved?.tiers?.[t] ?? [])
       if (songs.has(id) && !used.has(id)) { used.add(id); s.tiers[t].push(id); }
   } catch { /* 壊れていたら最初から */ }
@@ -25,7 +25,8 @@ function load() {
 }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { toast("この画面では保存できません"); } }
 
-const visible = (id) => state.versions || !songs.get(id).version;
+// 見せる曲。隠れた曲も、置いた場所は覚えたまま
+const visible = (id) => (state.scope === "main" ? songs.get(id).main : state.versions || !songs.get(id).version);
 const tierOf = (id) => TIERS.find((t) => state.tiers[t].includes(id)) ?? "pool";
 const pool = () => group.songs.filter((s) => visible(s.id) && tierOf(s.id) === "pool").map((s) => s.id);
 
@@ -42,9 +43,10 @@ function place(id, tier, beforeId = null) {
 
 /* ---------- 表示 ---------- */
 const markHTML = (t) => `<span class="mark">${markSVG(t)}<b style="color:${theme.tiers[t][1]}">${t}</b></span>`;
-$("group-name").textContent = group.name;
-document.title = `${group.name} ティア表`;
-$("group-select").innerHTML = Object.entries(THEMES).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
+$("group-logo").ariaLabel = group.name;
+$("group-logo").style.cssText = `--logo: url(${logoSrc}); --ratio: ${logoRatio}`;
+document.title = `${group.name} ティアリスト`;
+$("group-select").innerHTML = Object.entries(GROUPS).filter(([, t]) => t.look).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
 $("group-select").value = groupId;
 $("group-select").onchange = (e) => { location.search = `?g=${e.target.value}`; };
 $("tiers").innerHTML = TIERS.map((t) => `<div class="row" data-tier="${t}"><div class="label">${markHTML(t)}</div><div class="slot"></div></div>`).join("");
@@ -81,6 +83,8 @@ function render() {
   $("pool").scrollLeft = scroll;
   for (const [id, b] of tiles) b.setAttribute("aria-pressed", id === selected);
   $("show-versions").checked = state.versions;
+  $("versions-label").hidden = state.scope === "main";
+  for (const b of $("scope").children) b.setAttribute("aria-pressed", b.dataset.scope === state.scope);
   $("dock-hint").textContent = `あと${rest.length}曲。タップするか、長押しして動かす`;
   $("dock").hidden = !!selected || !rest.length;
   $("panel").hidden = !selected;
@@ -98,6 +102,16 @@ function renderPanel() {
   for (const b of $("panel-tiers").children) b.setAttribute("aria-pressed", b.dataset.put === t);
   $("panel-move").hidden = t === "pool";
 }
+
+const count = (f) => group.songs.filter(f).length;
+$("scope").children[0].textContent = `全曲（${count((s) => !s.version)}）`;
+$("scope").children[1].textContent = `タイトル曲だけ（${count((s) => s.main)}）`;
+$("scope").onclick = (e) => {
+  const to = e.target.closest("[data-scope]")?.dataset.scope;
+  if (!to || to === state.scope) return;
+  state.scope = to; save();
+  if (selected && !visible(selected)) select(null); else render();
+};
 
 /* ---------- 選んで置く ---------- */
 function select(id) {
@@ -228,6 +242,17 @@ document.addEventListener("click", (e) => {
 });
 
 /* ---------- 画像にする ---------- */
+// ロゴの形だけ使って、そのグループの文字の色で塗る
+async function loadLogo() {
+  try {
+    const img = new Image(); img.src = logoSrc; await img.decode();
+    const c = document.createElement("canvas"), x = c.getContext("2d");
+    c.width = 900; c.height = Math.round(900 / logoRatio);
+    x.drawImage(img, 0, 0, c.width, c.height);
+    x.globalCompositeOperation = "source-in"; x.fillStyle = theme.ink; x.fillRect(0, 0, c.width, c.height);
+    return c;
+  } catch { return null; }
+}
 async function makeImage() {
   const pad = 30, label = 150, w = 160, gap = 12, h = w * RATIO;
   const rows = TIERS.map((t) => ({ t, ids: state.tiers[t].filter(visible) }));
@@ -246,9 +271,13 @@ async function makeImage() {
   theme.bg.forEach((color, i) => bg.addColorStop(theme.bg.length > 1 ? i / (theme.bg.length - 1) : 0, color));
   x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
   x.fillStyle = theme.ink; x.textBaseline = "middle";
-  x.font = font(theme.nameSize); x.fillText(group.name, pad, 68);
-  const nameW = x.measureText(group.name).width;
-  x.font = theme.jp; x.fillText("ティア表", pad + nameW + 22, 70);
+  const logo = await loadLogo(), lw = Math.min(logoRatio * 88, 330), lh = lw / logoRatio;
+  let nameW = lw;
+  if (logo) x.drawImage(logo, pad, 66 - lh / 2, lw, lh);
+  else { x.font = font(60); x.fillText(group.name, pad, 68); nameW = x.measureText(group.name).width; }
+  const jp = `900 34px ${theme.jp}`;
+  await document.fonts.load(jp, "ティアリスト").catch(() => {});
+  x.font = jp; x.fillText("ティアリスト", pad + nameW + 22, 68);
   let y = 130, failed = 0;
   for (const r of rows) {
     const rh = height(r);
@@ -284,8 +313,8 @@ $("make-image").onclick = async () => {
   finally { b.disabled = false; b.textContent = "画像にする"; }
 };
 const note = (text) => { $("image-note").textContent = text; };
-// 自動で入れるのはハッシュタグ（例：#Hearts2Heartsティアリスト）とリンクだけ。文章は本人が書く
-const postText = () => `#${group.name.replace(/[^\p{L}\p{N}_]/gu, "")}ティアリスト\n${new URL(`?g=${group.id}`, location.href)}`;
+// 自動で入れるのはハッシュタグとリンクだけ。文章は本人が書く（「K-Pop」の「-」はXだとタグが切れるので入れない）
+const postText = () => `#KPOPティアリスト\n${new URL(`?g=${group.id}`, location.href)}`;
 const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
 // 共有メニューを通すと、画像・ハッシュタグ・リンクをまとめて渡せる
 $("share").onclick = () => share({ files: [file], text: postText() });
@@ -314,5 +343,5 @@ function toast(text) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
 }
 
-await Promise.race([document.fonts.load(font(40)), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+await Promise.race([fontsReady.then(() => document.fonts.load(font(40))), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
 render();

@@ -1,18 +1,11 @@
 @font-face { font-family: "Fredoka"; font-weight: 700; src: url(fonts/Fredoka.woff2) format("woff2"); font-display: swap; }
-:root {
-  --bg: #A9DDF7; --row: #E9F7FE; --row-over: #fff; --ink: #17246B; --surface: #fff; --accent: #FF4F93; --focus: #C9195F;
-  --button: #17246B; --on-button: #fff; --jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; --latin: 700 24px/1.1 "Fredoka", sans-serif;
-  --tile: 68px; --label: 54px;
-}
+:root { --tile: 68px; --label: 54px; }   /* 色と文字は groups.js から入る */
 @media (min-width: 700px) { :root { --tile: 92px; --label: 76px; } }
-[data-group=ive] {
-  --bg: linear-gradient(135deg, #A8062C, #E5225A 50%, #8E0530); --row: #4A0520; --row-over: #6B0A31; --ink: #FFF1E4; --surface: #2B0312; --accent: #EFC987; --focus: #EFC987;
-  --button: #EFC987; --on-button: #3A0418; --jp: "Zen Old Mincho", "Hiragino Mincho ProN", serif; --latin: 900 32px/1 "Playfair Display", serif;
-}
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
-html, body { height: 100%; }
-body {
+[data-view=home] body > :not(#home), [data-view=table] #home { display: none; }
+[data-view=table], [data-view=table] body { height: 100%; }
+[data-view=table] body {
   display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
   background: var(--bg); color: var(--ink);
   font: 500 14px/1.5 var(--jp);
@@ -27,16 +20,22 @@ button, a.button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 
 header, main, #dock, #panel { width: 100%; max-width: 960px; margin-inline: auto; }
 header {
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  display: flex; align-items: center; gap: 6px;
   padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
 }
 .group { position: relative; min-width: 0; }
 .group select { position: absolute; inset: -6px 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .group:focus-within { outline: 3px solid var(--focus); outline-offset: 4px; border-radius: 6px; }
 .group:not(:has(select:focus-visible)) { outline: 0; }
-h1 { font: var(--latin); white-space: nowrap; }
-h1 svg { width: 12px; margin: 0 2px 0 5px; vertical-align: middle; }
-h1 small { font: 900 14px var(--jp); }
+header h1 { display: flex; align-items: center; gap: 7px; }
+header h1 svg { width: 12px; flex: none; }
+/* ロゴは形だけ使い、色はそのグループの文字色にそろえる。--ratio は横÷縦 */
+.logo { display: block; aspect-ratio: var(--ratio); background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+header .logo { width: min(calc(44px * var(--ratio)), 150px); }
+#to-home { color: inherit; display: grid; place-items: center; width: 40px; height: 44px; margin-left: -6px; }
+#to-home svg { width: 24px; }
+#make-image { margin-left: auto; }
+@media (min-width: 700px) { header .logo { width: min(calc(60px * var(--ratio)), 230px); } }
 
 main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
 .row { display: flex; background: var(--row); border-radius: 14px; margin-bottom: 5px; }
@@ -45,7 +44,7 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
 .mark { position: relative; display: grid; place-items: center; width: 42px; aspect-ratio: 100/92; }
 @media (min-width: 700px) { .label .mark { width: 60px; } }
 .mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mark b { position: relative; font: var(--latin); font-size: 19px; line-height: 1; transform: translateY(-2px); }
+.mark b { position: relative; font: var(--latin); font-size: 19px; line-height: 1; transform: translateY(var(--shift)); }
 .slot {
   flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px;
   padding: 4px 4px 4px 0; min-height: calc(var(--tile) * 1.3 + 8px);
@@ -65,6 +64,10 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
   position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none;
   width: calc(var(--tile) * 1.15); height: calc(var(--tile) * 1.495); filter: drop-shadow(0 8px 10px #17246b66);
 }
+
+#scope { display: flex; gap: 4px; margin: 0 0 6px; }
+#scope button { background: none; padding: 7px 14px; border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--row); }
+#scope button[aria-pressed=true] { background: var(--row); }
 
 .options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 4px; }
 .options label { display: flex; align-items: center; gap: 8px; font-weight: 700; padding: 8px 0; }
@@ -92,8 +95,7 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
 #panel-move { display: flex; justify-content: center; margin-top: 4px; }
 
 dialog { margin: auto; border: 0; border-radius: 18px; padding: 12px; width: min(94vw, 560px); max-height: 94dvh; background: var(--surface); color: var(--ink); text-align: center; }
-dialog::backdrop { background: #17246bb3; }
-[data-group=ive] dialog::backdrop { background: #14000acc; }
+dialog::backdrop { background: #0a0714c4; }
 dialog img { display: block; max-width: 100%; max-height: 66dvh; margin: 0 auto 8px; border-radius: 10px; }
 .dialog-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 
@@ -103,4 +105,46 @@ dialog img { display: block; max-width: 100%; max-height: 66dvh; margin: 0 auto 
   width: max-content; max-width: 90vw;
 }
 #toast.show { opacity: 1; }
-@media (max-width: 385px) { [data-group=hearts2hearts] h1 { font-size: 21px; } header .primary { padding-inline: 13px; } }
+@media (max-width: 385px) { header .primary { padding-inline: 13px; } header .logo { max-width: 128px; } }
+
+/* ---------- ホーム ---------- */
+[data-view=home] { --ink: #2A2140; --focus: #D01F68; --jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
+[data-view=home] body { background: #fff; color: var(--ink); font: 500 16px/1.6 var(--jp); }
+#home { max-width: 1080px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
+#home h1 { font-weight: 900; font-size: clamp(25px, 7.3vw, 54px); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+#home .lead { font-weight: 700; margin-top: 8px; }
+#home h2 { font-weight: 900; font-size: 22px; line-height: 1.3; margin: 40px 0 12px; }
+#home h3 { font-weight: 700; font-size: 15px; margin: 16px 0 6px; }
+#home [lang=ko] { display: block; font: 400 13px/1.45 "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+#home h2 [lang=ko], #home h3 [lang=ko] { display: inline; margin-left: 8px; }
+#home ul, #home ol { list-style: none; padding: 0; }
+/* 色の面をすき間なく並べて、12グループで1枚の絵にする */
+#groups ul { display: grid; grid-template-columns: repeat(2, 1fr); border-radius: 20px; overflow: hidden; }
+#groups li { aspect-ratio: 3/2; position: relative; }
+#groups a, #groups div { display: grid; place-items: center; width: 100%; height: 100%; color: inherit; }
+#groups a:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+#groups .logo { transition: transform .2s; }
+#groups a:hover .logo { transform: scale(1.08); }
+#groups div .logo { opacity: .45; }
+#groups small { position: absolute; bottom: 8px; font-size: 12px; font-weight: 700; }
+#home ol { counter-reset: n; display: grid; gap: 14px; }
+#home ol li { counter-increment: n; position: relative; padding-left: 46px; font-weight: 700; }
+#home ol li::before { content: counter(n); position: absolute; left: 0; top: 4px; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font: 700 18px/1 "Fredoka", sans-serif; }
+#scale-list { display: grid; gap: 6px; }
+#scale-list li { display: flex; align-items: center; gap: 10px; border-radius: 16px; padding: 4px 14px; overflow: hidden; }
+#scale-list b, #scale-list p { position: relative; z-index: 1; }
+#scale-list b { font: 700 34px/1 "Fredoka", sans-serif; width: 26px; text-align: center; }
+#scale-list svg { width: 116px; flex: none; overflow: visible; }
+#scale-list p { font-weight: 900; font-size: 17px; line-height: 1.35; }
+#home .credit { margin-top: 36px; padding: 0; }
+#home .credit [lang=ko] { font-size: 12px; }
+.rays { transform-origin: 60px 56px; }
+@media (prefers-reduced-motion: no-preference) { .rays { animation: turn 40s linear infinite; } @keyframes turn { to { transform: rotate(360deg); } } }
+@media (min-width: 700px) {
+  #groups ul { grid-template-columns: repeat(3, 1fr); }
+  #home ol { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  #scale-list { grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  #scale-list li { flex-direction: column; gap: 2px; padding: 14px 8px 16px; text-align: center; }
+  #scale-list svg { width: 100%; max-width: 170px; }
+}
+@media (min-width: 1000px) { #groups ul { grid-template-columns: repeat(6, 1fr); } #groups li { aspect-ratio: 1; } }

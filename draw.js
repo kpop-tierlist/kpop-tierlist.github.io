@@ -1,10 +1,8 @@
-import { THEMES } from "./themes.js";
 // 曲のカードと段の印。画面と書き出し画像で同じ絵を使う。
 export const TIERS = ["S", "A", "B", "C", "D"];
 export const RATIO = 1.3;
 const ART = 0.76;                    // カードの上側、ジャケットの高さ（幅に対して）
-export let theme = THEMES.hearts2hearts;
-export const useTheme = (id) => (theme = THEMES[id]);
+export const theme = GROUPS[document.documentElement.dataset.group].look;   // groups.js で決めた見た目
 export const font = (size) => theme.font.replace("{}", size);
 
 const arts = new Map();
