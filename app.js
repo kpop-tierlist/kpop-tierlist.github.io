@@ -6,6 +6,17 @@ const group = await (await fetch(`data/${groupId}.json`)).json();
 const songs = new Map(group.songs.map((s) => [s.id, s]));
 const fullTitle = (s) => s.title + (s.version || s.member ? `（${s.version || s.member}）` : "");
 
+/* ---------- 数える ---------- */
+// 「置いた・画像・シェア」を、ページを1回開くごとに1件ずつ GoatCounter に知らせる。送るのは何をしたかとグループ名だけ
+const counted = new Set();
+function tally(what) {
+  if (counted.has(what)) return;
+  counted.add(what);
+  const send = () => { try { window.goatcounter.count({ path: `${what}-${groupId}`, title: `${what}（${group.name}）`, event: true }); } catch { /* 数えられなくても、サイトはそのまま使える */ } };
+  if (window.goatcounter?.count) send();
+  else document.querySelector("script[data-goatcounter]")?.addEventListener("load", send, { once: true });
+}
+
 /* ---------- 保存 ---------- */
 const KEY = `tier:${group.id}`;
 const blank = () => ({ scope: "all", versions: false, tiers: Object.fromEntries(TIERS.map((t) => [t, []])) });
@@ -36,6 +47,7 @@ function place(id, tier, beforeId = null) {
     const list = state.tiers[tier];
     const i = beforeId ? list.indexOf(beforeId) : -1;
     list.splice(i < 0 ? list.length : i, 0, id);
+    tally("置いた");
   }
   save();
 }
@@ -315,7 +327,7 @@ $("make-image").onclick = async () => {
     $("more-text").textContent = list.length ? `ほかのグループも選ぶと、1つの投稿でまとめてシェアできるよ（${MAX}つまで）` : "ほかのグループの表も作ると、1つの投稿でまとめてシェアできるよ";
     $("more-groups").innerHTML = list.map((id) => `<button data-add="${id}" aria-pressed="false">${GROUPS[id].name}</button>`).join("");
     await showPics();
-    stop(); $("image-dialog").showModal();
+    stop(); $("image-dialog").showModal(); tally("画像");
   } catch { toast("画像にできませんでした。もう一度押してね"); }
   finally { b.disabled = false; b.textContent = "画像にする"; }
 };
@@ -375,7 +387,7 @@ const postText = () => `#KPOPティアリスト\n${new URL(pics.length > 1 ? "./
 const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
 const files = () => pics.map((p) => p.file);
 // 共有メニューでXを選ぶと、画像・ハッシュタグ・リンクをまとめて渡せる
-$("share").onclick = () => (canShare ? share({ files: files(), text: postText() }) : openX());
+$("share").onclick = () => { canShare ? share({ files: files(), text: postText() }) : openX(); tally("シェア"); };
 // iPhoneは普通に保存するとファイルアプリに入るので、共有メニューの「画像を保存」で写真アプリに入れてもらう
 $("download").onclick = (e) => {
   if (!toPhotos) return;
