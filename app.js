@@ -292,7 +292,7 @@ async function makeImage() {
   if (failed) toast(`ジャケットが${failed}枚読み込めませんでした`);
   return new Promise((ok, ng) => c.toBlob((b) => (b ? ok(b) : ng(new Error("blob"))), "image/png"));
 }
-let file = null, url = null, toPhotos = false;
+let file = null, url = null, canShare = false, toPhotos = false;
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 $("make-image").onclick = async () => {
   if (!TIERS.some((t) => state.tiers[t].some(visible))) return toast("先に曲を1つ以上置いてね");
@@ -303,11 +303,10 @@ $("make-image").onclick = async () => {
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(blob);
     $("result").src = url; $("download").href = url; $("download").download = file.name;
-    const canShare = !!navigator.canShare?.({ files: [file] });
+    canShare = !!navigator.canShare?.({ files: [file] });
     toPhotos = IOS && canShare;
     $("download").textContent = toPhotos ? "写真に保存" : "画像を保存する";
-    $("share").hidden = !canShare;
-    note("「Xに投稿」を押すと画像がコピーされるので、投稿画面で貼り付けてね");
+    note(canShare ? "「画像つきでシェア」を押して、Xを選んでね" : "「画像つきでシェア」を押すと、画像をコピーしてXを開くよ");
     stop(); $("image-dialog").showModal();
   } catch { toast("画像にできませんでした。もう一度押してね"); }
   finally { b.disabled = false; b.textContent = "画像にする"; }
@@ -316,15 +315,15 @@ const note = (text) => { $("image-note").textContent = text; };
 // 自動で入れるのはハッシュタグとリンクだけ。文章は本人が書く（「K-Pop」の「-」はXだとタグが切れるので入れない）
 const postText = () => `#KPOPティアリスト\n${new URL(`?g=${group.id}`, location.href)}`;
 const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
-// 共有メニューを通すと、画像・ハッシュタグ・リンクをまとめて渡せる
-$("share").onclick = () => share({ files: [file], text: postText() });
+// 共有メニューでXを選ぶと、画像・ハッシュタグ・リンクをまとめて渡せる
+$("share").onclick = () => (canShare ? share({ files: [file], text: postText() }) : openX());
 // iPhoneは普通に保存するとファイルアプリに入るので、共有メニューの「画像を保存」で写真アプリに入れてもらう
 $("download").onclick = (e) => {
   if (!toPhotos) return;
   e.preventDefault(); note("メニューの「画像を保存」を押すと、写真アプリに入るよ"); share({ files: [file] });
 };
-// Xを直接開く。この開き方では画像を付けられないので、先に画像をコピーしておく
-$("post-x").onclick = async () => {
+// 共有メニューがないパソコンではXを直接開く。この開き方では画像を付けられないので、先に画像をコピーしておく
+async function openX() {
   let copied = false;
   try {
     const write = navigator.clipboard.write([new ClipboardItem({ "image/png": file })]).then(() => (copied = true));
@@ -334,7 +333,7 @@ $("post-x").onclick = async () => {
   if (opened) opened.opener = null;
   note(copied ? "画像をコピーしたよ。Xの投稿画面で貼り付けてね" : "画像はコピーできませんでした。保存してXで付けてね");
   if (!opened) location.href = link;                          // 新しいタブを止められたら、このページのまま開く
-};
+}
 $("dialog-close").onclick = () => $("image-dialog").close();
 
 let toastTimer;
