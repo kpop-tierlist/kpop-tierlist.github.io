@@ -86,6 +86,7 @@ window.GROUPS = {
       tiers: { S: ["#FF2A41", "#fff"], A: ["#FFC629", "#1C0205"], B: ["#FFFFFF", "#1C0205"], C: ["#C9868E", "#1C0205"], D: ["#5E2A31", "#fff"] },
     },
   },
+  izna: { name: "izna", team: "girls", tile: ["#0F6B5C", "#FFFFFF"], logo: ["logos/izna.svg", 1.433] },   // 準備中（look を入れると開けるようになる）
   hearts2hearts: {
     name: "Hearts2Hearts", team: "girls", tile: ["#A9DDF7", "#17246B"], logo: ["logos/hearts2hearts.svg", 1.126],
     look: {
@@ -126,6 +127,7 @@ window.GROUPS = {
       tiers: { S: ["#D8232F", "#fff"], A: ["#E6C98F", "#161C2B"], B: ["#F3EEE2", "#161C2B"], C: ["#8E99B3", "#0D111C"], D: ["#465170", "#fff"] },
     },
   },
+  zerobaseone: { name: "ZEROBASEONE", team: "boys", tile: ["#D6EAF5", "#0E2A44"], logo: ["logos/zerobaseone.svg", 7.749] },   // 準備中（look を入れると開けるようになる）
   riize: {
     name: "RIIZE", team: "boys", tile: ["#FF6B16", "#1A0A02"], logo: ["logos/riize.svg", 2.875],
     look: {
@@ -156,6 +158,8 @@ window.GROUPS = {
       tiers: { S: ["#FF3B2F", "#fff"], A: ["#2E6BFF", "#fff"], B: ["#FFD400", "#15171A"], C: ["#A3ABB4", "#15171A"], D: ["#15171A", "#fff"] },
     },
   },
+  kiiikiii: { name: "KiiiKiii", team: "girls", tile: ["#E4F26B", "#1E2A10"], logo: ["logos/kiiikiii.svg", 2.964] },   // 準備中（look を入れると開けるようになる）
+  alphadriveone: { name: "ALPHA DRIVE ONE", team: "boys", tile: ["#7A1020", "#FFF1E4"], logo: ["logos/alphadriveone.svg", 9.071] },   // 準備中（look を入れると開けるようになる）
 };
 
 // 古いリンクから来た人の表を引き継ぐ（#move= に入っている）。こちらで作った表があれば、そのまま残す

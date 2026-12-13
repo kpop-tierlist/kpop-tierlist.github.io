@@ -152,10 +152,9 @@ dialog img { display: block; max-width: 100%; max-height: 52dvh; margin: 0 auto 
 .rays { transform-origin: 60px 56px; }
 @media (prefers-reduced-motion: no-preference) { .rays { animation: turn 40s linear infinite; } @keyframes turn { to { transform: rotate(360deg); } } }
 @media (min-width: 700px) {
-  #groups ul { grid-template-columns: repeat(3, 1fr); }
+  #groups ul { grid-template-columns: repeat(4, 1fr); }
   #home ol { grid-template-columns: repeat(3, 1fr); gap: 20px; }
   #scale-list { grid-template-columns: repeat(5, 1fr); gap: 8px; }
   #scale-list li { flex-direction: column; gap: 2px; padding: 14px 8px 16px; text-align: center; }
   #scale-list svg { width: 100%; max-width: 170px; }
 }
-@media (min-width: 1000px) { #groups ul { grid-template-columns: repeat(6, 1fr); } #groups li { aspect-ratio: 1; } }
