@@ -7,7 +7,7 @@ const songs = new Map(group.songs.map((s) => [s.id, s]));
 const fullTitle = (s) => s.title + (s.version || s.member ? `（${s.version || s.member}）` : "");
 
 /* ---------- 数える ---------- */
-// 「置いた・画像・シェア」を、ページを1回開くごとに1件ずつ GoatCounter に知らせる。送るのは何をしたかとグループ名だけ
+// 「置いた・画像・シェア・保存」を、ページを1回開くごとに1件ずつ GoatCounter に知らせる。送るのは何をしたかとグループ名だけ
 const counted = new Set();
 function tally(what) {
   if (counted.has(what)) return;
@@ -390,6 +390,7 @@ const files = () => pics.map((p) => p.file);
 $("share").onclick = () => { canShare ? share({ files: files(), text: postText() }) : openX(); tally("シェア"); };
 // iPhoneは普通に保存するとファイルアプリに入るので、共有メニューの「画像を保存」で写真アプリに入れてもらう
 $("download").onclick = (e) => {
+  tally("保存");
   if (!toPhotos) return;
   e.preventDefault(); note("メニューの「画像を保存」を押すと、写真アプリに入るよ"); share({ files: files() });
 };
