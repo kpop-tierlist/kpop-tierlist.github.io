@@ -31,11 +31,12 @@ header h1 { display: flex; align-items: center; gap: 7px; }
 header h1 svg { width: 12px; flex: none; }
 /* ロゴは形だけ使い、色はそのグループの文字色にそろえる。--ratio は横÷縦 */
 .logo { display: block; aspect-ratio: var(--ratio); background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
-header .logo { width: min(calc(44px * var(--ratio)), 150px); }
+#group-name { font: var(--latin); font-size: 25px; line-height: 1.05; text-wrap: balance; }
+#group-name.long { font-size: 16px; }
 #to-home { color: inherit; display: grid; place-items: center; width: 40px; height: 44px; margin-left: -6px; }
 #to-home svg { width: 24px; }
 #make-image { margin-left: auto; }
-@media (min-width: 700px) { header .logo { width: min(calc(60px * var(--ratio)), 230px); } }
+@media (min-width: 700px) { #group-name, #group-name.long { font-size: 36px; } }
 
 main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
 .row { display: flex; background: var(--row); border-radius: 14px; margin-bottom: 5px; }
@@ -43,8 +44,8 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
 .label { flex: 0 0 var(--label); display: grid; place-items: center; }
 .mark { position: relative; display: grid; place-items: center; width: 42px; aspect-ratio: 100/92; }
 @media (min-width: 700px) { .label .mark { width: 60px; } }
-.mark svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.mark b { position: relative; font: var(--latin); font-size: 19px; line-height: 1; transform: translateY(var(--shift)); }
+.mark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }  /* 枠ぎりぎりの先や底が削れないように */
+.mark b { position: relative; font: var(--latin); font-size: calc(19px * var(--mark)); line-height: 1; transform: translateY(var(--shift)); }
 .slot {
   flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 4px;
   padding: 4px 4px 4px 0; min-height: calc(var(--tile) * 1.3 + 8px);
@@ -83,20 +84,30 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
 .panel-top { display: flex; gap: 12px; align-items: flex-start; }
 #panel-tile canvas { display: block; width: 84px; height: 109px; border-radius: 9px; }
 .panel-info { flex: 1; min-width: 0; }
-.panel-info h2 { font-size: 18px; font-weight: 900; line-height: 1.25; }
+.panel-info h2 { font-size: 18px; font-weight: 700; line-height: 1.25; }
 #panel-release { font-size: 13px; margin-bottom: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .panel-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .panel-links a { color: inherit; font-weight: 700; font-size: 13px; }
 #panel-tiers { display: flex; justify-content: space-between; max-width: 440px; margin: 10px auto 0; }
 #panel-tiers button { background: none; padding: 4px; border-radius: 12px; }
 #panel-tiers .mark { width: 54px; }
-#panel-tiers .mark b { font-size: 23px; }
+#panel-tiers .mark b { font-size: calc(23px * var(--mark)); }
 #panel-tiers button[aria-pressed=true] { box-shadow: 0 0 0 3px var(--ink); }
 #panel-move { display: flex; justify-content: center; margin-top: 4px; }
 
 dialog { margin: auto; border: 0; border-radius: 18px; padding: 12px; width: min(94vw, 560px); max-height: 94dvh; background: var(--surface); color: var(--ink); text-align: center; }
 dialog::backdrop { background: #0a0714c4; }
-dialog img { display: block; max-width: 100%; max-height: 66dvh; margin: 0 auto 8px; border-radius: 10px; }
+dialog img { display: block; max-width: 100%; max-height: 52dvh; margin: 0 auto 8px; border-radius: 10px; }
+#results.many { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+#results.many img { margin: 0 auto; max-height: 25dvh; }
+#more { margin: 10px 0; font-size: 13px; text-wrap: balance; }
+#more-groups { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#more-groups:not(:empty) { margin-top: 8px; }
+#more-groups button { background: none; box-shadow: inset 0 0 0 2px var(--button); border-radius: 99px; padding: 8px 14px; font-weight: 700; }
+#more-groups button[aria-pressed=true] { background: var(--button); color: var(--on-button); }
+#more-groups button[aria-pressed=true]::before { content: "✓ "; }
+#image-dialog button:disabled, #image-dialog [inert] { opacity: .45; }
+.maker { position: fixed; left: -9999px; top: 0; width: 390px; height: 800px; border: 0; visibility: hidden; }
 .dialog-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 
 #toast {
@@ -105,15 +116,15 @@ dialog img { display: block; max-width: 100%; max-height: 66dvh; margin: 0 auto 
   width: max-content; max-width: 90vw;
 }
 #toast.show { opacity: 1; }
-@media (max-width: 385px) { header .primary { padding-inline: 13px; } header .logo { max-width: 128px; } }
+@media (max-width: 385px) { header .primary { padding-inline: 13px; } #group-name { font-size: 22px; } }
 
 /* ---------- ホーム ---------- */
 [data-view=home] { --ink: #2A2140; --focus: #D01F68; --jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
 [data-view=home] body { background: #fff; color: var(--ink); font: 500 16px/1.6 var(--jp); }
 #home { max-width: 1080px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
-#home h1 { font-weight: 900; font-size: clamp(25px, 7.3vw, 54px); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+#home h1 { font-weight: 700; font-size: clamp(24px, 7vw, 52px); line-height: 1.25; white-space: nowrap; }
 #home .lead { font-weight: 700; margin-top: 8px; }
-#home h2 { font-weight: 900; font-size: 22px; line-height: 1.3; margin: 40px 0 12px; }
+#home h2 { font-weight: 700; font-size: 22px; line-height: 1.3; margin: 40px 0 12px; }
 #home h3 { font-weight: 700; font-size: 15px; margin: 16px 0 6px; }
 #home [lang=ko] { display: block; font: 400 13px/1.45 "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
 #home h2 [lang=ko], #home h3 [lang=ko] { display: inline; margin-left: 8px; }
@@ -135,7 +146,7 @@ dialog img { display: block; max-width: 100%; max-height: 66dvh; margin: 0 auto 
 #scale-list b, #scale-list p { position: relative; z-index: 1; }
 #scale-list b { font: 700 34px/1 "Fredoka", sans-serif; width: 26px; text-align: center; }
 #scale-list svg { width: 116px; flex: none; overflow: visible; }
-#scale-list p { font-weight: 900; font-size: 17px; line-height: 1.35; }
+#scale-list p { font-weight: 700; font-size: 17px; line-height: 1.35; }
 #home .credit { margin-top: 36px; padding: 0; }
 #home .credit [lang=ko] { font-size: 12px; }
 .rays { transform-origin: 60px 56px; }

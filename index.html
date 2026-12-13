@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>K-Popティアリストメーカー</title>
 <meta name="description" content="K-POPの曲をグループごとにS〜Dに並べて、画像でシェアできるティアリスト。収録曲も全部入り。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K-Popティアリストメーカー">
+<meta property="og:title" content="K-Popティアリストメーカー">
+<meta property="og:description" content="好きなグループの曲をS〜Dに並べて、画像でシェアしよう">
+<meta property="og:url" content="https://kpop-tierlist.github.io/">
+<meta property="og:image" content="https://kpop-tierlist.github.io/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path fill='%23FF4F93' d='M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="groups.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=14">
+<script src="groups.js?v=14"></script>
 </head>
 <body>
 
@@ -42,7 +51,7 @@
 <header>
   <a id="to-home" href="./" aria-label="ホームに戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a>
   <div class="group">
-    <h1><span id="group-logo" class="logo" role="img"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+    <h1><span id="group-name"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
     <select id="group-select" aria-label="グループを選ぶ"></select>
   </div>
   <button id="make-image" class="primary">画像にする</button>
@@ -87,7 +96,8 @@
 </section>
 
 <dialog id="image-dialog" aria-label="できた画像">
-  <img id="result" alt="できあがったティアリスト">
+  <div id="results"></div>
+  <div id="more"><p id="more-text"></p><div id="more-groups"></div></div>
   <p id="image-note" role="status"></p>
   <div class="dialog-buttons">
     <button id="share" class="primary">画像つきでシェア</button>
@@ -99,7 +109,7 @@
 <div id="toast" role="status"></div>
 <audio id="audio" preload="none"></audio>
 <script type="module">
-  import(document.documentElement.dataset.view === "home" ? "./home.js?v=3" : "./app.js?v=3");
+  import(document.documentElement.dataset.view === "home" ? "./home.js?v=14" : "./app.js?v=14");
 </script>
 </body>
 </html>

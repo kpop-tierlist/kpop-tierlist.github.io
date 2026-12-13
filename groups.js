@@ -1,27 +1,47 @@
 // 12グループの一覧と見た目。index.html の先頭で読み、画面の色・文字・ロゴを全部ここから決める。
+// 曲名は font（読みやすさ優先）、グループ名と段の印は display（ロゴに寄せた文字。なければ font）。
 // 並びはデビュー順（ガールズ6・ボーイズ6）。look があるグループだけ開ける。
 (() => {
-const heart = { path: "M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z", shine: [], letterY: 0.13 };
+const heart = { path: "M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z", shine: [], letterY: 0.13, shift: "-2px" };
 // カットした宝石。shine は面の光り方 [形, 明るさ]
 const gem = {
   path: "M24 4H76L97 32 50 90 3 32z",
   shine: [["M24 4H76L68 20H32z", 0.38], ["M24 4L32 20 20 32H3z", 0.2], ["M76 4L97 32H80L68 20z", 0.06], ["M3 32H20L50 90z", 0.1], ["M97 32H80L50 90z", -0.16]],
-  letterY: 0.11,
+  letterY: 0.11, shift: "-2px",
 };
 // 光の粒（四つ角の星）。真ん中は文字が入るようにふっくらさせる
 const spark = {
   path: "M50 0C57 17 72 33 100 46 72 59 57 75 50 92 43 75 28 59 0 46 28 33 43 17 50 0z",
   shine: [["M50 0C43 17 28 33 0 46L50 46z", 0.35], ["M100 46C72 59 57 75 50 92L50 46z", -0.14]],
-  letterY: 0.125,
+  letterY: 0.125, shift: "0.5px",
 };
+
+// 広げた羽（LE SSERAFIM。セラフィムの羽から）
+const wing = { path: "M50 26C58 12 78 4 100 0C100 14 95 25 86 31C90 32 95 32 99 31C97 44 90 52 81 55C85 57 89 57 93 57C89 68 81 74 72 75C74 77 78 79 81 79C73 88 61 92 50 92C39 92 27 88 19 79C22 79 26 77 28 75C19 74 11 68 7 57C11 57 15 57 19 55C10 52 3 44 1 31C5 32 10 32 14 31C5 25 0 14 0 0C22 4 42 12 50 26z", shine: [], letterY: 0.19, shift: "2px" };
+// ドット絵のハート（ILLIT）
+const pixel = { path: "M14 0H38V10H62V0H86V10H100V48H86V62H72V76H58V90H42V76H28V62H14V48H0V10H14z", shine: [["M14 10H28V24H14z", 0.6]], letterY: 0.11, shift: "-3px" };
+// 角のあるモンスター（BABYMONSTER）
+const monster = { path: "M8 0C18 10 26 13 34 12 44 8 56 8 66 12 74 13 82 10 92 0 98 16 100 34 97 50 92 76 74 92 50 92S8 76 3 50C0 34 2 16 8 0z", shine: [], letterY: 0.18, shift: "2px" };
+// 荒く割った石（Stray Kids）
+const rock = { path: "M14 8L52 0 92 14 100 50 78 88 36 92 4 66 0 30z", shine: [["M14 8L52 0 50 40 0 30z", 0.16], ["M100 50L78 88 36 92 50 40z", -0.16]], letterY: 0.15, shift: "0" };
+// たし算の形（TOMORROW X TOGETHER）
+const plus = { path: "M30 5Q30 0 35 0H65Q70 0 70 5V25H95Q100 25 100 30V62Q100 67 95 67H70V87Q70 92 65 92H35Q30 92 30 87V67H5Q0 67 0 62V30Q0 25 5 25H30z", shine: [], letterY: 0.15, shift: "0" };
+// しずく（ENHYPEN）
+const drop = { path: "M50 0C61 22 88 37 88 59 88 78 71 92 50 92S12 78 12 59C12 37 39 22 50 0z", shine: [["M36 37C26 45 20 56 24 66 26 70 32 69 31 64 29 54 31 46 36 37z", 0.5]], letterY: 0.24, shift: "5px" };
+// 前にかたむいた面（RIIZE）
+const slant = { path: "M26 6H96Q101 6 99 11L79 81Q77 86 72 86H4Q-1 86 1 81L21 11Q22 6 26 6z", shine: [], letterY: 0.15, shift: "0" };
+// 願い星（NCT WISH）
+const star = { path: "M50.0 -1.0L68.2 23.9L97.6 33.5L79.5 58.6L79.4 89.5L50.0 80.0L20.6 89.5L20.5 58.6L2.4 33.5L31.8 23.9z", shine: [], letterY: 0.16, shift: "1px" };
+// 手で描いた丸（CORTIS）
+const blob = { path: "M46 1C72-3 95 14 98 40 101 68 82 91 53 92 24 94 2 76 1 49 0 24 18 5 46 1z", shine: [], letterY: 0.15, shift: "0" };
 
 window.GROUPS = {
   aespa: {
     name: "aespa", team: "girls", tile: ["linear-gradient(135deg, #17123A, #6A58D8 60%, #A9E4F0)", "#F3F0FF"], logo: ["logos/aespa.svg", 2.7],
     look: {
-      color: "#17123A", fonts: "Chakra+Petch:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
-      font: '700 {}px "Chakra Petch", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
-      shape: spark, letter: 0.36, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      color: "#17123A", fonts: "Chakra+Petch:wght@700&family=Federo&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Chakra Petch", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Federo", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: spark, letter: 0.4, max: 0.19, maxSmall: 0.145, lead: 1.08,
       bg: ["#17123A", "#5B4AC6", "#1B1546"], row: "#100C2B", rowOver: "#2A2163", ink: "#F3F0FF", surface: "#1A1440", accent: "#A9F0F7", focus: "#A9F0F7", button: "#C9F4F8", onButton: "#17123A",
       tiers: { S: ["#A9F0F7", "#17123A"], A: ["#C3B2FF", "#17123A"], B: ["#E9E9F4", "#17123A"], C: ["#8E8BB8", "#100C2B"], D: ["#4A4578", "#F3F0FF"] },
     },
@@ -30,32 +50,122 @@ window.GROUPS = {
     name: "IVE", team: "girls", tile: ["linear-gradient(135deg, #A8062C, #E5225A)", "#FFF1E4"], logo: ["logos/ive.svg", 0.741],
     look: {
       color: "#A8062C", fonts: "Playfair+Display:wght@900&family=Zen+Old+Mincho:wght@700;900",
-      font: '900 {}px "Playfair Display", "Hiragino Mincho ProN", "Apple SD Gothic Neo", serif', jp: '"Zen Old Mincho", "Hiragino Mincho ProN", serif',
+      font: '900 {}px "Playfair Display", "Zen Old Mincho", "Hiragino Mincho ProN", "Apple SD Gothic Neo", serif', jp: '"Zen Old Mincho", "Hiragino Mincho ProN", serif',
       shape: gem, letter: 0.44, max: 0.2, maxSmall: 0.15, lead: 1.06,
       bg: ["#A8062C", "#E5225A", "#8E0530"], row: "#4A0520", rowOver: "#6B0A31", ink: "#FFF1E4", surface: "#2B0312", accent: "#EFC987", focus: "#EFC987", button: "#EFC987", onButton: "#3A0418",
       tiers: { S: ["#FF3D78", "#fff"], A: ["#EFC987", "#3A0418"], B: ["#F7E7DF", "#3A0418"], C: ["#C98BA6", "#2B0312"], D: ["#7C4A63", "#fff"] },
     },
   },
-  lesserafim: { name: "LE SSERAFIM", team: "girls", tile: ["#101114", "#FFFFFF"], logo: ["logos/lesserafim.svg", 3.187] },
-  illit: { name: "ILLIT", team: "girls", tile: ["#FFC4DF", "#8E1457"], logo: ["logos/illit.svg", 3.15] },
-  babymonster: { name: "BABYMONSTER", team: "girls", tile: ["#E5142B", "#160204"], logo: ["logos/babymonster.svg", 10.48] },
+  lesserafim: {
+    name: "LE SSERAFIM", team: "girls", tile: ["#101114", "#FFFFFF"], logo: ["logos/lesserafim.svg", 3.187],
+    look: {
+      color: "#E9F0F8", fonts: "Lexend:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Lexend", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: wing, letter: 0.4, max: 0.185, maxSmall: 0.14, lead: 1.08,
+      bg: ["#F6F9FC", "#AFC6E2"], row: "#D3E0EF", rowOver: "#FFFFFF", ink: "#101114", surface: "#FFFFFF", accent: "#1F3BFF", focus: "#1F3BFF", button: "#101114", onButton: "#FFFFFF",
+      tiers: { S: ["#1F3BFF", "#fff"], A: ["#101114", "#fff"], B: ["#7E8EA3", "#fff"], C: ["#A9BACD", "#101114"], D: ["#FFFFFF", "#101114"] },
+    },
+  },
+  illit: {
+    name: "ILLIT", team: "girls", tile: ["#FFC4DF", "#8E1457"], logo: ["logos/illit.svg", 3.15],
+    look: {
+      color: "#FFC4DF", fonts: "Quicksand:wght@700&family=Zen+Maru+Gothic:wght@500;700;900",
+      font: '700 {}px "Quicksand", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      shape: pixel, letter: 0.44, max: 0.2, maxSmall: 0.15, lead: 1.08,
+      bg: ["#FFC4DF", "#DCCBFF"], row: "#FFF5FA", rowOver: "#FFFFFF", ink: "#7A1450", surface: "#FFFFFF", accent: "#FF5FA8", focus: "#B01468", button: "#7A1450", onButton: "#FFFFFF",
+      tiers: { S: ["#FF5FA8", "#fff"], A: ["#FFB0D3", "#7A1450"], B: ["#CDB8FF", "#4A1A70"], C: ["#BFE3F5", "#4A1A70"], D: ["#7A1450", "#fff"] },
+    },
+  },
+  babymonster: {
+    name: "BABYMONSTER", team: "girls", tile: ["#E5142B", "#160204"], logo: ["logos/babymonster.svg", 10.48],
+    look: {
+      color: "#E5142B", fonts: "Outfit:wght@700&family=Saira+Stencil+One&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Saira Stencil One", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: monster, letter: 0.42, max: 0.2, maxSmall: 0.15, lead: 1.06,
+      bg: ["#E5142B", "#8A0617"], row: "#1C0205", rowOver: "#4A0610", ink: "#FFFFFF", surface: "#1C0205", accent: "#FFC629", focus: "#FFC629", button: "#FFFFFF", onButton: "#A5091C",
+      tiers: { S: ["#FF2A41", "#fff"], A: ["#FFC629", "#1C0205"], B: ["#FFFFFF", "#1C0205"], C: ["#C9868E", "#1C0205"], D: ["#5E2A31", "#fff"] },
+    },
+  },
   hearts2hearts: {
     name: "Hearts2Hearts", team: "girls", tile: ["#A9DDF7", "#17246B"], logo: ["logos/hearts2hearts.svg", 1.126],
     look: {
       color: "#A9DDF7", fonts: "Zen+Maru+Gothic:wght@500;700;900",
-      font: '700 {}px "Fredoka", "Hiragino Maru Gothic ProN", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      font: '700 {}px "Fredoka", "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
       shape: heart, letter: 0.46, max: 0.2, maxSmall: 0.15, lead: 1.06,
       bg: ["#A9DDF7"], row: "#E9F7FE", rowOver: "#fff", ink: "#17246B", surface: "#fff", accent: "#FF4F93", focus: "#C9195F", button: "#17246B", onButton: "#fff",
       tiers: { S: ["#FF4F93", "#fff"], A: ["#FFB3D1", "#17246B"], B: ["#FFE23D", "#17246B"], C: ["#7CC8F2", "#17246B"], D: ["#17246B", "#fff"] },
     },
   },
-  straykids: { name: "Stray Kids", team: "boys", tile: ["#17080A", "#FF3140"], logo: ["logos/straykids.svg", 1.944] },
-  txt: { name: "TOMORROW X TOGETHER", team: "boys", tile: ["#2F8FE8", "#FFFFFF"], logo: ["logos/txt.png", 11.545] },
-  enhypen: { name: "ENHYPEN", team: "boys", tile: ["#232B3D", "#E6C98F"], logo: ["logos/enhypen.svg", 6.637] },
-  riize: { name: "RIIZE", team: "boys", tile: ["#FF6B16", "#1A0A02"], logo: ["logos/riize.svg", 2.875] },
-  nctwish: { name: "NCT WISH", team: "boys", tile: ["#BFF03A", "#123A12"], logo: ["logos/nctwish.png", 1.371] },
-  cortis: { name: "CORTIS", team: "boys", tile: ["#D9DEE3", "#15171A"], logo: ["logos/cortis.svg", 4.785] },
+  straykids: {
+    name: "Stray Kids", team: "boys", tile: ["#17080A", "#FF3140"], logo: ["logos/straykids.svg", 1.944],
+    look: {
+      color: "#141416", fonts: "Saira:wght@700&family=Permanent+Marker&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Saira", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Permanent Marker", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: rock, letter: 0.44, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#141416", "#4A4C54", "#141416"], row: "#0A0A0B", rowOver: "#2A2B30", ink: "#F5F5F7", surface: "#141416", accent: "#FF3140", focus: "#FF6B76", button: "#FF3140", onButton: "#140204",
+      tiers: { S: ["#FF3140", "#fff"], A: ["#F0F0F3", "#141416"], B: ["#AEB0B8", "#141416"], C: ["#72757F", "#fff"], D: ["#3B3D45", "#fff"] },
+    },
+  },
+  txt: {
+    name: "TOMORROW X TOGETHER", team: "boys", tile: ["#2F8FE8", "#FFFFFF"], logo: ["logos/txt.png", 11.545],
+    look: {
+      color: "#8CCBFF", fonts: "Rubik:wght@600&family=Zen+Maru+Gothic:wght@500;700;900",
+      font: '600 {}px "Rubik", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      shape: plus, letter: 0.42, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#8CCBFF", "#D6EEFF", "#FFEFA6"], row: "#FFFFFF", rowOver: "#E8F5FF", ink: "#0C2E66", surface: "#FFFFFF", accent: "#2F8FE8", focus: "#1567B8", button: "#0C2E66", onButton: "#FFFFFF",
+      tiers: { S: ["#FFD43A", "#0C2E66"], A: ["#4FA8F5", "#0C2E66"], B: ["#8BE3AF", "#0C2E66"], C: ["#CFE0F1", "#0C2E66"], D: ["#0C2E66", "#fff"] },
+    },
+  },
+  enhypen: {
+    name: "ENHYPEN", team: "boys", tile: ["#232B3D", "#E6C98F"], logo: ["logos/enhypen.svg", 6.637],
+    look: {
+      color: "#161C2B", fonts: "Oxanium:wght@700&family=Goldman&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Oxanium", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Goldman", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: drop, letter: 0.36, max: 0.195, maxSmall: 0.15, lead: 1.08,
+      bg: ["#161C2B", "#46557A", "#161C2B"], row: "#0D111C", rowOver: "#26304A", ink: "#F6EAD2", surface: "#121827", accent: "#E6C98F", focus: "#E6C98F", button: "#E6C98F", onButton: "#161C2B",
+      tiers: { S: ["#D8232F", "#fff"], A: ["#E6C98F", "#161C2B"], B: ["#F3EEE2", "#161C2B"], C: ["#8E99B3", "#0D111C"], D: ["#465170", "#fff"] },
+    },
+  },
+  riize: {
+    name: "RIIZE", team: "boys", tile: ["#FF6B16", "#1A0A02"], logo: ["logos/riize.svg", 2.875],
+    look: {
+      color: "#FF6B16", fonts: "Barlow:ital,wght@1,700;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: 'italic 700 {}px "Barlow", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: 'italic 800 {}px "Barlow", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: slant, letter: 0.5, max: 0.2, maxSmall: 0.15, lead: 1.08,
+      bg: ["#FF6B16", "#FFA54A"], row: "#FFF3E6", rowOver: "#FFFFFF", ink: "#2A1003", surface: "#FFF9F3", accent: "#2A1003", focus: "#2A1003", button: "#2A1003", onButton: "#FFFFFF",
+      tiers: { S: ["#FF4A00", "#fff"], A: ["#FFB000", "#2A1003"], B: ["#FFE08A", "#2A1003"], C: ["#B7D5DE", "#2A1003"], D: ["#2A1003", "#fff"] },
+    },
+  },
+  nctwish: {
+    name: "NCT WISH", team: "boys", tile: ["#BFF03A", "#123A12"], logo: ["logos/nctwish.png", 1.371],
+    look: {
+      color: "#BFF03A", fonts: "Nunito:wght@800&family=Righteous&family=Zen+Maru+Gothic:wght@500;700;900",
+      font: '800 {}px "Nunito", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Righteous", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      shape: star, letter: 0.38, max: 0.2, maxSmall: 0.15, lead: 1.06,
+      bg: ["#BFF03A", "#8BE38A"], row: "#F8FFE8", rowOver: "#FFFFFF", ink: "#123A12", surface: "#FFFFFF", accent: "#1E9E3C", focus: "#15752B", button: "#123A12", onButton: "#FFFFFF",
+      tiers: { S: ["#1FB24A", "#fff"], A: ["#FFE03D", "#123A12"], B: ["#FFB8D4", "#123A12"], C: ["#A9DDF0", "#123A12"], D: ["#123A12", "#fff"] },
+    },
+  },
+  cortis: {
+    name: "CORTIS", team: "boys", tile: ["#D9DEE3", "#15171A"], logo: ["logos/cortis.svg", 4.785],
+    look: {
+      color: "#D9DEE3", fonts: "Inter:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Inter", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: blob, letter: 0.42, max: 0.19, maxSmall: 0.145, lead: 1.06,
+      bg: ["#D9DEE3"], row: "#F7F8F9", rowOver: "#FFFFFF", ink: "#15171A", surface: "#FFFFFF", accent: "#2E6BFF", focus: "#1E50D0", button: "#15171A", onButton: "#FFFFFF",
+      tiers: { S: ["#FF3B2F", "#fff"], A: ["#2E6BFF", "#fff"], B: ["#FFD400", "#15171A"], C: ["#A3ABB4", "#15171A"], D: ["#15171A", "#fff"] },
+    },
+  },
 };
+
+// 古いリンクから来た人の表を引き継ぐ（#move= に入っている）。こちらで作った表があれば、そのまま残す
+if (location.hash.startsWith("#move=")) {
+  try {
+    for (const [k, v] of Object.entries(JSON.parse(decodeURIComponent(location.hash.slice(6)))))
+      if (k.startsWith("tier:") && Object.hasOwn(GROUPS, k.slice(5)) && typeof v === "string" && !localStorage.getItem(k)) localStorage.setItem(k, v);
+  } catch { /* 読めなければ引き継がずに開く */ }
+  history.replaceState(null, "", location.pathname + location.search);
+}
 
 // リンクの ?g= があればその表、なければホーム
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
@@ -70,7 +180,8 @@ root.dataset.group = g;
 const set = (name, value) => root.style.setProperty(`--${name}`, value), kebab = (k) => k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
 for (const k of ["row", "rowOver", "ink", "surface", "accent", "focus", "button", "onButton", "jp"]) set(kebab(k), look[k]);
 set("bg", look.bg.length > 1 ? `linear-gradient(135deg, ${look.bg.join(", ")})` : look.bg[0]);
-set("shift", look.shape === spark ? "0.5px" : "-2px");
-set("latin", look.font.replace("{}", 19).replace("px ", "px/1 "));
+set("shift", look.shape.shift);
+set("mark", look.letter / 0.45);
+set("latin", (look.display ?? look.font).replace("{}", 19).replace("px ", "px/1 "));
 document.querySelector("meta[name=theme-color]").content = look.color;
 })();

@@ -1,8 +1,7 @@
-import { drawTile, loadArt, drawMark, markSVG, font, theme, TIERS, RATIO } from "./draw.js";
+import { drawTile, loadArt, drawMark, markSVG, font, display, theme, TIERS, RATIO } from "./draw.js?v=14";
 
 const $ = (id) => document.getElementById(id);
 const groupId = document.documentElement.dataset.group;   // groups.js で決まる
-const [logoSrc, logoRatio] = GROUPS[groupId].logo;
 const group = await (await fetch(`data/${groupId}.json`)).json();
 const songs = new Map(group.songs.map((s) => [s.id, s]));
 const fullTitle = (s) => s.title + (s.version || s.member ? `（${s.version || s.member}）` : "");
@@ -43,8 +42,8 @@ function place(id, tier, beforeId = null) {
 
 /* ---------- 表示 ---------- */
 const markHTML = (t) => `<span class="mark">${markSVG(t)}<b style="color:${theme.tiers[t][1]}">${t}</b></span>`;
-$("group-logo").ariaLabel = group.name;
-$("group-logo").style.cssText = `--logo: url(${logoSrc}); --ratio: ${logoRatio}`;
+$("group-name").textContent = group.name;
+$("group-name").classList.toggle("long", group.name.length > 13);
 document.title = `${group.name} ティアリスト`;
 $("group-select").innerHTML = Object.entries(GROUPS).filter(([, t]) => t.look).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
 $("group-select").value = groupId;
@@ -242,17 +241,6 @@ document.addEventListener("click", (e) => {
 });
 
 /* ---------- 画像にする ---------- */
-// ロゴの形だけ使って、そのグループの文字の色で塗る
-async function loadLogo() {
-  try {
-    const img = new Image(); img.src = logoSrc; await img.decode();
-    const c = document.createElement("canvas"), x = c.getContext("2d");
-    c.width = 900; c.height = Math.round(900 / logoRatio);
-    x.drawImage(img, 0, 0, c.width, c.height);
-    x.globalCompositeOperation = "source-in"; x.fillStyle = theme.ink; x.fillRect(0, 0, c.width, c.height);
-    return c;
-  } catch { return null; }
-}
 async function makeImage() {
   const pad = 30, label = 150, w = 160, gap = 12, h = w * RATIO;
   const rows = TIERS.map((t) => ({ t, ids: state.tiers[t].filter(visible) }));
@@ -271,10 +259,10 @@ async function makeImage() {
   theme.bg.forEach((color, i) => bg.addColorStop(theme.bg.length > 1 ? i / (theme.bg.length - 1) : 0, color));
   x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height);
   x.fillStyle = theme.ink; x.textBaseline = "middle";
-  const logo = await loadLogo(), lw = Math.min(logoRatio * 88, 330), lh = lw / logoRatio;
-  let nameW = lw;
-  if (logo) x.drawImage(logo, pad, 66 - lh / 2, lw, lh);
-  else { x.font = font(60); x.fillText(group.name, pad, 68); nameW = x.measureText(group.name).width; }
+  x.font = display(60);
+  const size = Math.min(60, (W - pad * 2 - 240) / x.measureText(group.name).width * 60);   // 長いグループ名は小さくして1行に収める
+  x.font = display(size); x.fillText(group.name, pad, 68);
+  const nameW = x.measureText(group.name).width;
   const jp = `900 34px ${theme.jp}`;
   await document.fonts.load(jp, "ティアリスト").catch(() => {});
   x.font = jp; x.fillText("ティアリスト", pad + nameW + 22, 68);
@@ -292,41 +280,112 @@ async function makeImage() {
   if (failed) toast(`ジャケットが${failed}枚読み込めませんでした`);
   return new Promise((ok, ng) => c.toBlob((b) => (b ? ok(b) : ng(new Error("blob"))), "image/png"));
 }
-let file = null, url = null, canShare = false, toPhotos = false;
+const MAX = 4;                                                  // Xは1つの投稿に画像4枚まで
+let pics = [], sheet = null, canShare = false, toPhotos = false;   // pics＝グループごとの画像（先頭がこの表）、sheet＝パソコン用に1枚にまとめた画像
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const hasSongs = () => TIERS.some((t) => state.tiers[t].some(visible));
+const picture = (id, data) => {
+  const file = new File([data], `${id}-tier.png`, { type: "image/png" });
+  return { id, file, url: URL.createObjectURL(file) };
+};
+// ほかのグループの画像は、そのグループの画面を見えない所で開いて作ってもらう（下の window.tierImage）
+window.tierImage = async () => (hasSongs() ? (await makeImage()).arrayBuffer() : null);
+async function otherImage(id) {
+  const f = document.createElement("iframe");
+  f.className = "maker"; f.ariaHidden = "true"; f.tabIndex = -1; f.src = `?g=${id}`;
+  document.body.append(f);
+  try {
+    for (let i = 0; i < 150 && !f.contentWindow?.tierReady; i++) await new Promise((r) => setTimeout(r, 100));
+    const data = await f.contentWindow.tierImage();
+    return data && picture(id, data);
+  } finally { f.remove(); }
+}
+// 1曲でも置いてある、ほかのグループ
+const others = () => Object.keys(GROUPS).filter((id) => {
+  if (id === groupId) return false;
+  try { return Object.values(JSON.parse(localStorage.getItem(`tier:${id}`)).tiers).some((l) => l.length); } catch { return false; }
+});
 $("make-image").onclick = async () => {
-  if (!TIERS.some((t) => state.tiers[t].some(visible))) return toast("先に曲を1つ以上置いてね");
+  if (!hasSongs()) return toast("先に曲を1つ以上置いてね");
   const b = $("make-image"); b.disabled = true; b.textContent = "作っています";
   try {
-    const blob = await makeImage();
-    file = new File([blob], `${group.id}-tier.png`, { type: "image/png" });
-    if (url) URL.revokeObjectURL(url);
-    url = URL.createObjectURL(blob);
-    $("result").src = url; $("download").href = url; $("download").download = file.name;
-    canShare = !!navigator.canShare?.({ files: [file] });
-    toPhotos = IOS && canShare;
-    $("download").textContent = toPhotos ? "写真に保存" : "画像を保存する";
-    note(canShare ? "「画像つきでシェア」を押して、Xを選んでね" : "「画像つきでシェア」を押すと、画像をコピーしてXを開くよ");
+    const mine = picture(groupId, await makeImage());
+    pics.forEach((p) => URL.revokeObjectURL(p.url)); pics = [mine];
+    const list = others();
+    $("more-text").textContent = list.length ? `ほかのグループも選ぶと、1つの投稿でまとめてシェアできるよ（${MAX}つまで）` : "ほかのグループの表も作ると、1つの投稿でまとめてシェアできるよ";
+    $("more-groups").innerHTML = list.map((id) => `<button data-add="${id}" aria-pressed="false">${GROUPS[id].name}</button>`).join("");
+    await showPics();
     stop(); $("image-dialog").showModal();
   } catch { toast("画像にできませんでした。もう一度押してね"); }
   finally { b.disabled = false; b.textContent = "画像にする"; }
 };
+$("more-groups").onclick = async (e) => {
+  const b = e.target.closest("button"), id = b?.dataset.add;
+  if (!b) return;
+  const at = pics.findIndex((p) => p.id === id);
+  if (at < 0 && pics.length >= MAX) return note(`1つの投稿に付けられる画像は${MAX}枚まで。どれかを外してね`);
+  busy(true); note("作っています");
+  try {
+    if (at >= 0) URL.revokeObjectURL(pics.splice(at, 1)[0].url);
+    else {
+      const p = await otherImage(id);
+      if (!p) { note(`${GROUPS[id].name}は、今の設定だと見せる曲がないよ`); return; }
+      pics.push(p);
+    }
+    b.ariaPressed = at < 0;
+    await showPics();
+  } catch { note("画像にできませんでした。もう一度押してね"); }
+  finally { busy(false); }
+};
+const busy = (on) => { for (const b of $("image-dialog").querySelectorAll("#more-groups button, #share")) b.disabled = on; $("download").inert = on; };
+async function showPics() {
+  const many = pics.length > 1;
+  $("results").classList.toggle("many", many);
+  $("results").innerHTML = pics.map((p) => `<img src="${p.url}" alt="できあがった${GROUPS[p.id].name}のティアリスト">`).join("");
+  sheet = many ? await combine() : pics[0].file;
+  canShare = !!navigator.canShare?.({ files: pics.map((p) => p.file) });
+  toPhotos = IOS && canShare;
+  if ($("download").href.startsWith("blob:")) URL.revokeObjectURL($("download").href);
+  $("download").href = URL.createObjectURL(sheet); $("download").download = sheet.name;
+  $("download").textContent = toPhotos ? "写真に保存" : "画像を保存する";
+  note(canShare ? "「画像つきでシェア」を押して、Xを選んでね" : "「画像つきでシェア」を押すと、画像をコピーしてXを開くよ");
+}
+// パソコンで一度に貼り付けられるのは1枚だけなので、2列に並べた1枚にする
+async function combine() {
+  const imgs = await Promise.all(pics.map(async (p) => { const i = new Image(); i.src = p.url; await i.decode(); return i; }));
+  const w = 1000, gap = 24, hs = imgs.map((i) => (i.height / i.width) * w), rows = [];
+  for (let i = 0; i < imgs.length; i += 2) rows.push(Math.max(hs[i], hs[i + 1] ?? 0));
+  const c = document.createElement("canvas"), x = c.getContext("2d");
+  c.width = w * 2 + gap * 3; c.height = Math.round(rows.reduce((a, h) => a + h + gap, gap));
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  let y = gap;
+  rows.forEach((h, r) => {
+    const last = imgs.length % 2 && r === rows.length - 1;     // 3枚のときの最後は真ん中に置く
+    for (const k of last ? [0] : [0, 1]) {
+      x.save(); x.beginPath(); x.roundRect(last ? (c.width - w) / 2 : gap + k * (w + gap), y, w, hs[r * 2 + k], 28); x.clip();
+      x.drawImage(imgs[r * 2 + k], last ? (c.width - w) / 2 : gap + k * (w + gap), y, w, hs[r * 2 + k]); x.restore();
+    }
+    y += h + gap;
+  });
+  return new Promise((ok, ng) => c.toBlob((b) => (b ? ok(new File([b], "kpop-tier.png", { type: "image/png" })) : ng(new Error("blob"))), "image/png"));
+}
 const note = (text) => { $("image-note").textContent = text; };
 // 自動で入れるのはハッシュタグとリンクだけ。文章は本人が書く（「K-Pop」の「-」はXだとタグが切れるので入れない）
-const postText = () => `#KPOPティアリスト\n${new URL(`?g=${group.id}`, location.href)}`;
+const postText = () => `#KPOPティアリスト\n${new URL(pics.length > 1 ? "./" : `?g=${groupId}`, location.href)}`;
 const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
+const files = () => pics.map((p) => p.file);
 // 共有メニューでXを選ぶと、画像・ハッシュタグ・リンクをまとめて渡せる
-$("share").onclick = () => (canShare ? share({ files: [file], text: postText() }) : openX());
+$("share").onclick = () => (canShare ? share({ files: files(), text: postText() }) : openX());
 // iPhoneは普通に保存するとファイルアプリに入るので、共有メニューの「画像を保存」で写真アプリに入れてもらう
 $("download").onclick = (e) => {
   if (!toPhotos) return;
-  e.preventDefault(); note("メニューの「画像を保存」を押すと、写真アプリに入るよ"); share({ files: [file] });
+  e.preventDefault(); note("メニューの「画像を保存」を押すと、写真アプリに入るよ"); share({ files: files() });
 };
 // 共有メニューがないパソコンではXを直接開く。この開き方では画像を付けられないので、先に画像をコピーしておく
 async function openX() {
   let copied = false;
   try {
-    const write = navigator.clipboard.write([new ClipboardItem({ "image/png": file })]).then(() => (copied = true));
+    const write = navigator.clipboard.write([new ClipboardItem({ "image/png": sheet })]).then(() => (copied = true));
     await Promise.race([write, new Promise((r) => setTimeout(r, 500))]);   // 待ちすぎると投稿画面を開けなくなる
   } catch {}
   const link = `https://x.com/intent/post?text=${encodeURIComponent(postText())}`, opened = window.open(link, "_blank");
@@ -342,5 +401,6 @@ function toast(text) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
 }
 
-await Promise.race([fontsReady.then(() => document.fonts.load(font(40))), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
+await Promise.race([fontsReady.then(() => Promise.all([document.fonts.load(font(40), group.songs.map(fullTitle).join("")), document.fonts.load(display(40), group.name)])), new Promise((r) => setTimeout(r, 3000))]).catch(() => {});
 render();
+window.tierReady = true;                                        // まとめてシェアで、ほかの表から呼ばれるときの合図
