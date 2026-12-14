@@ -1,13 +1,14 @@
 const $ = (id) => document.getElementById(id);
 
 /* ---------- グループ ---------- */
-const teams = [["girls", "ガールズグループ", "걸그룹"], ["boys", "ボーイズグループ", "보이그룹"]];
-$("groups").innerHTML = teams.map(([team, ja, ko]) => `<h3>${ja}<span lang="ko">${ko}</span></h3><ul>${Object.entries(GROUPS).filter(([, g]) => g.team === team).map(([id, g]) => {
-  const [bg, ink] = g.tile, [src, ratio] = g.logo;
-  // 横長でも縦長でも、ロゴの見た目の大きさがそろうようにする
-  const w = Math.min(74, Math.sqrt(ratio) * 32), logo = `<span class="logo" style="--logo:url(${src});--ratio:${ratio};width:${w}%"></span>`;
-  return `<li style="background:${bg};color:${ink}">${g.look ? `<a href="?g=${id}" aria-label="${g.name}">${logo}</a>` : `<div aria-label="${g.name}（準備中）">${logo}<small>準備中</small></div>`}</li>`;
-}).join("")}</ul>`).join("");
+const all = Object.entries(GROUPS);
+const title = (ja, ko) => `<h3>${ja}<span lang="ko">${ko}</span></h3>`;
+// 横長でも縦長でも、ロゴの見た目の大きさがそろうようにする
+const face = ({ tile: [bg, ink], logo: [src, ratio] }) => `<span class="face" style="background:${bg};color:${ink}"><span class="logo" style="--logo:url(${src});--ratio:${ratio};width:${Math.min(83, Math.sqrt(ratio) * 36)}%"></span></span>`;
+const cards = (team) => `<ul>${all.filter(([, g]) => g.look && g.team === team).map(([id, g]) => `<li><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`).join("")}</ul>`;
+const soon = all.filter(([, g]) => !g.look);
+$("groups").innerHTML = title("ガールズグループ", "걸그룹") + cards("girls") + title("ボーイズグループ", "보이그룹") + cards("boys")
+  + (soon.length ? title("準備中", "준비 중") + `<ul class="soon">${soon.map(([, g]) => `<li role="img" aria-label="${g.name}">${face(g)}</li>`).join("")}</ul>` : "");
 
 /* ---------- めやすのイラスト：曲がハートにどれだけ刺さったか ---------- */
 const INK = "#2A2140";

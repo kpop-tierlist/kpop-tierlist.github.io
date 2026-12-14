@@ -36,6 +36,7 @@ export function drawMark(x, cx, cy, w, tier) {
 // 改行できる所で分ける：空白、長い単語どうしの「-」、日本語の言葉の切れ目。[文字, 前とのつなぎ] の並びで返す
 const LONG = {                                                   // 空白のない長い曲名は、切れ目を決めておく
   MONEYMONEYMONEY: ["MONEY", "MONEY", "MONEY"], YOUNGCREATORCREW: ["YOUNG", "CREATOR", "CREW"], Mamihlapinatapai: ["Mamihla", "pinatapai"],
+  LOVEPOCALYPSE: ["LOVE", "POCALYPSE"], GROUNDWORK: ["GROUND", "WORK"],
 };
 const JA = /^[\u3040-\u30ff\u4e00-\u9fff々、。]{7,}$/;
 function pieces(text) {

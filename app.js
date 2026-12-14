@@ -1,4 +1,4 @@
-import { drawTile, loadArt, drawMark, markSVG, font, display, theme, TIERS, RATIO } from "./draw.js?v=14";
+import { drawTile, loadArt, drawMark, markSVG, font, display, theme, TIERS, RATIO } from "./draw.js?v=15";
 
 const $ = (id) => document.getElementById(id);
 const groupId = document.documentElement.dataset.group;   // groups.js で決まる
