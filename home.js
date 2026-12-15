@@ -10,12 +10,15 @@ const face = ({ tile: [bg, ink], logo: [src, ratio, zoom = 1] }) =>   // zoom：
 let gen = 0;                                                     // 0＝全部
 const pick = ([, g]) => !gen || g.gen === gen;
 const name = (id) => `style="view-transition-name:g-${id}"`;
+// 追加してから7日のあいだは、ロゴの右上に NEW を出す（added に公開した日を書く）
+const fresh = (g) => g.added && Date.now() - Date.parse(g.added + "T00:00:00+09:00") < 7 * 864e5;
+const badge = (g) => fresh(g) ? `<b class="new">NEW</b>` : "";
 const cards = (team) => all.filter(([, g]) => g.look && g.team === team).filter(pick);
 const list = (key, items, cls = "") => items.length ? `<h3 style="view-transition-name:h-${key}">${say(key)}</h3><ul${cls}>${items.join("")}</ul>` : "";
 const render = () => {
   const soon = all.filter(([, g]) => !g.look).filter(pick);
-  $("groups").innerHTML = list("girls", cards("girls").map(([id, g]) => `<li ${name(id)}><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`))
-    + list("boys", cards("boys").map(([id, g]) => `<li ${name(id)}><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`))
+  $("groups").innerHTML = list("girls", cards("girls").map(([id, g]) => `<li ${name(id)}><a href="?g=${id}" aria-label="${g.name}">${face(g)}${badge(g)}</a></li>`))
+    + list("boys", cards("boys").map(([id, g]) => `<li ${name(id)}><a href="?g=${id}" aria-label="${g.name}">${face(g)}${badge(g)}</a></li>`))
     + list("soon", soon.map(([id, g]) => `<li ${name(id)} role="img" aria-label="${g.name}">${face(g)}</li>`), ' class="soon"');
   for (const b of $("gen").children) b.setAttribute("aria-pressed", String(Number(b.dataset.gen) === gen));
 };
