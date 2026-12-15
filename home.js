@@ -2,13 +2,13 @@ const $ = (id) => document.getElementById(id);
 
 /* ---------- グループ ---------- */
 const all = Object.entries(GROUPS);
-const title = (ja, ko) => `<h3>${ja}<span lang="ko">${ko}</span></h3>`;
+const title = (key) => `<h3>${say(key)}</h3>`;
 // 横長でも縦長でも、ロゴの見た目の大きさがそろうようにする
 const face = ({ tile: [bg, ink], logo: [src, ratio] }) => `<span class="face" style="background:${bg};color:${ink}"><span class="logo" style="--logo:url(${src});--ratio:${ratio};width:${Math.min(83, Math.sqrt(ratio) * 36)}%"></span></span>`;
 const cards = (team) => `<ul>${all.filter(([, g]) => g.look && g.team === team).map(([id, g]) => `<li><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`).join("")}</ul>`;
 const soon = all.filter(([, g]) => !g.look);
-$("groups").innerHTML = title("ガールズグループ", "걸그룹") + cards("girls") + title("ボーイズグループ", "보이그룹") + cards("boys")
-  + (soon.length ? title("準備中", "준비 중") + `<ul class="soon">${soon.map(([, g]) => `<li role="img" aria-label="${g.name}">${face(g)}</li>`).join("")}</ul>` : "");
+$("groups").innerHTML = title("girls") + cards("girls") + title("boys") + cards("boys")
+  + (soon.length ? title("soon") + `<ul class="soon">${soon.map(([, g]) => `<li role="img" aria-label="${g.name}">${face(g)}</li>`).join("")}</ul>` : "");
 
 /* ---------- めやすのイラスト：曲がハートにどれだけ刺さったか ---------- */
 const INK = "#2A2140";
@@ -23,10 +23,10 @@ const rays = Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i *
 const wing = `<path d="M22 48C8 48-8 40-14 24-2 28 2 26 6 22 10 30 18 32 26 32z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>`;
 
 const SCALE = [
-  ["S", "神", "갓곡", "#FFE88A", `<g class="rays" fill="#FFF7D1">${rays}</g>${wing}<g transform="matrix(-1 0 0 1 120 0)">${wing}</g>${arrow("translate(114 84) rotate(32)", 112)}${heart("#FF4F93")}${line("M38 47c2-7 12-7 14 0M68 47c2-7 12-7 14 0")}${mouth}<path d="M31 53v8M89 53v8" stroke="#BDEBFF" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="4" rx="22" ry="6.5" fill="none" stroke="${INK}" stroke-width="9"/><ellipse cx="60" cy="4" rx="22" ry="6.5" fill="none" stroke="#FFC928" stroke-width="4.5"/>`],
-  ["A", "かなり刺さった", "취향 저격", "#FFD3E4", `${arrow("translate(114 84) rotate(32)", 112)}${heart("#FF86B5")}${dots}${mouth}${mini(103, 12, 0.9)}${mini(16, 92, 0.7)}`],
-  ["B", "好き", "좋아요", "#FFF0A8", `${arrow("translate(34 42) rotate(26)", 44)}${heart("#FFB3D1")}${dots}${line("M51 59c4 7 14 7 18 0")}`],
-  ["C", "ふつう", "무난해요", "#CDEBFA", `${heart("#CFE3F5")}${dots}${line("M52 62H68")}${arrow("translate(13 62) rotate(8)", 34)}`],
-  ["D", "刺さらなかった", "안 꽂혔어요", "#DCD9E8", `${heart("#B9B4CE")}${line("M39 46H51M69 46H81")}${line("M52 65c4-5 12-5 16 0")}<g transform="translate(4 -3)">${line("M-10 102L14 92 40 104")}<path d="M54 110L37 111 43 97z" fill="#FFD84A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M-10 102l-11-3 11-8 10 6-1 10-10 5z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>`],
+  ["S", "#FFE88A", `<g class="rays" fill="#FFF7D1">${rays}</g>${wing}<g transform="matrix(-1 0 0 1 120 0)">${wing}</g>${arrow("translate(114 84) rotate(32)", 112)}${heart("#FF4F93")}${line("M38 47c2-7 12-7 14 0M68 47c2-7 12-7 14 0")}${mouth}<path d="M31 53v8M89 53v8" stroke="#BDEBFF" stroke-width="5" stroke-linecap="round"/><ellipse cx="60" cy="4" rx="22" ry="6.5" fill="none" stroke="${INK}" stroke-width="9"/><ellipse cx="60" cy="4" rx="22" ry="6.5" fill="none" stroke="#FFC928" stroke-width="4.5"/>`],
+  ["A", "#FFD3E4", `${arrow("translate(114 84) rotate(32)", 112)}${heart("#FF86B5")}${dots}${mouth}${mini(103, 12, 0.9)}${mini(16, 92, 0.7)}`],
+  ["B", "#FFF0A8", `${arrow("translate(34 42) rotate(26)", 44)}${heart("#FFB3D1")}${dots}${line("M51 59c4 7 14 7 18 0")}`],
+  ["C", "#CDEBFA", `${heart("#CFE3F5")}${dots}${line("M52 62H68")}${arrow("translate(13 62) rotate(8)", 34)}`],
+  ["D", "#DCD9E8", `${heart("#B9B4CE")}${line("M39 46H51M69 46H81")}${line("M52 65c4-5 12-5 16 0")}<g transform="translate(4 -3)">${line("M-10 102L14 92 40 104")}<path d="M54 110L37 111 43 97z" fill="#FFD84A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M-10 102l-11-3 11-8 10 6-1 10-10 5z" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>`],
 ];
-$("scale-list").innerHTML = SCALE.map(([t, ja, ko, bg, art]) => `<li style="background:${bg}"><b>${t}</b><svg viewBox="-24 -14 168 134" aria-hidden="true">${art}</svg><p>${ja}<span lang="ko">${ko}</span></p></li>`).join("");
+$("scale-list").innerHTML = SCALE.map(([t, bg, art]) => `<li style="background:${bg}"><b>${t}</b><svg viewBox="-24 -14 168 134" aria-hidden="true">${art}</svg><p>${say("scale" + t)}</p></li>`).join("");

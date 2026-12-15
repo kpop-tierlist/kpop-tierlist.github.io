@@ -41,13 +41,25 @@ const bubble = { path: "M20 2H80Q98 2 98 20V56Q98 74 80 74H54L30 92V74H20Q2 74 2
 const sticker = { path: "M50 -3L59.1 6.8L71.7 1.9L75.6 14.6L89.1 15.4L86.9 28.6L98.7 35.1L91 46L98.7 56.9L86.9 63.4L89.1 76.6L75.6 77.4L71.7 90.1L59.1 85.2L50 95L40.9 85.2L28.3 90.1L24.4 77.4L10.9 76.6L13.1 63.4L1.3 56.9L9 46L1.3 35.1L13.1 28.6L10.9 15.4L24.4 14.6L28.3 1.9L40.9 6.8z", shine: [], letterY: 0.15, shift: "0" };
 // 切手（ZEROBASEONE。「ROSES」のジャケットから）
 const stamp = { path: "M4 2L5.5 2A4.2 4.2 0 0 0 13.9 2L17.1 2A4.2 4.2 0 0 0 25.4 2L28.6 2A4.2 4.2 0 0 0 37 2L40 2A4.2 4.2 0 0 0 48.5 2L51.5 2A4.2 4.2 0 0 0 60 2L63 2A4.2 4.2 0 0 0 71.5 2L74.5 2A4.2 4.2 0 0 0 83 2L86 2A4.2 4.2 0 0 0 94.5 2L96 2L96 3.3A4.2 4.2 0 0 0 96 11.7L96 14.3A4.2 4.2 0 0 0 96 22.7L96 25.3A4.2 4.2 0 0 0 96 33.7L96 36.3A4.2 4.2 0 0 0 96 44.7L96 47.3A4.2 4.2 0 0 0 96 55.7L96 58.3A4.2 4.2 0 0 0 96 66.7L96 69.3A4.2 4.2 0 0 0 96 77.7L96 80.3A4.2 4.2 0 0 0 96 88.7L96 90L94.5 90A4.2 4.2 0 0 0 86 90L83 90A4.2 4.2 0 0 0 74.5 90L71.5 90A4.2 4.2 0 0 0 63 90L60 90A4.2 4.2 0 0 0 51.5 90L48.5 90A4.2 4.2 0 0 0 40 90L37 90A4.2 4.2 0 0 0 28.5 90L25.5 90A4.2 4.2 0 0 0 17 90L14 90A4.2 4.2 0 0 0 5.5 90L4 90L4 88.7A4.2 4.2 0 0 0 4 80.3L4 77.7A4.2 4.2 0 0 0 4 69.3L4 66.7A4.2 4.2 0 0 0 4 58.3L4 55.7A4.2 4.2 0 0 0 4 47.3L4 44.7A4.2 4.2 0 0 0 4 36.3L4 33.7A4.2 4.2 0 0 0 4 25.3L4 22.7A4.2 4.2 0 0 0 4 14.3L4 11.7A4.2 4.2 0 0 0 4 3.3L4 2z", shine: [["M13 11H87V81H13zM16 14V78H84V14z", 0.55]], letterY: 0.155, shift: "0" };
+// まるい王冠（ITZY。王冠を丸く可愛く）
+const crown = { path: "M12 38L29 52 44 27Q50 19 56 27L71 52 88 38Q96 34 95 44L89 82Q88 90 80 90H20Q12 90 11 82L5 44Q4 34 12 38zM50 5A9 9 0 1 1 50 23A9 9 0 1 1 50 5zM9 24A7 7 0 1 1 9 38A7 7 0 1 1 9 24zM91 24A7 7 0 1 1 91 38A7 7 0 1 1 91 24z", shine: [["M12 76H88L89 82Q88 90 80 90H20Q12 90 11 82z", -0.14], ["M50 10A4 4 0 1 1 50 18A4 4 0 1 1 50 10z", 0.55], ["M30 83A3 3 0 1 1 30 84zM70 83A3 3 0 1 1 70 84z", 0.5]], letterY: 0.335, shift: "22cqw" };   // cqw＝印の幅の1%。印の大きさが変わっても文字の位置がずれない
+// 猫の顔（TWS。公式のキャラクターから）
+const cat = { path: "M50 24A38 32 0 1 1 50 88A38 32 0 1 1 50 24zM16 40L22 6 44 26zM56 26L78 6 84 40zM2 50L20 54 20 58 1 55zM1 66L20 63 20 67 2 71zM98 50L99 55 80 58 80 54zM99 66L98 71 80 67 80 63z", shine: [["M23 14L37 27 21 34zM77 14L79 34 63 27z", -0.3]], letterY: 0.253, shift: "13cqw" };
 // とがった紋章（ALPHA DRIVE ONE。ロゴから）
 const blade = { path: "M50 -2L59 15 99 4 84 33 101 47 80 61 50 95 20 61 -1 47 16 33 1 4 41 15z", shine: [["M50 -2L59 15 99 4 84 33 50 44z", 0.22], ["M101 47L80 61 50 95V44z", -0.22]], letterY: 0.13, shift: "-1px" };
 
 window.GROUPS = {
   redvelvet: { name: "Red Velvet", team: "girls", tile: ["#FFB7A8", "#4A0A14"], logo: ["logos/redvelvet.svg", 3.6] },
-  itzy: { name: "ITZY", team: "girls", tile: ["#FF2E88", "#FFFFFF"], logo: ["logos/itzy.png", 1.593] },
   nctdream: { name: "NCT DREAM", team: "boys", tile: ["#1F7A3D", "#E4F06A"], logo: ["logos/nctdream.png", 1.673] },
+  itzy: { name: "ITZY", team: "girls", tile: ["#FF2E88", "#FFFFFF"], logo: ["logos/itzy.png", 1.593],
+    look: {
+      color: "#E0156E", fonts: "Montserrat:wght@700&family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Montserrat", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Anton", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: crown, letter: 0.4, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#F2207C", "#C40E5A"], row: "#A60A4B", rowOver: "#C81460", ink: "#FFFFFF", surface: "#7C0637", accent: "#FFE14D", focus: "#FFE14D", button: "#FFFFFF", onButton: "#C40E5A",
+      tiers: { S: ["#FFE14D", "#7C0637"], A: ["#FFFFFF", "#C40E5A"], B: ["#FF9EC6", "#5A0328"], C: ["#D6B3C3", "#3A0A20"], D: ["#3A0A20", "#FFFFFF"] },
+    },
+  },
   aespa: {
     name: "aespa", team: "girls", tile: ["linear-gradient(135deg, #17123A, #6A58D8 60%, #A9E4F0)", "#F3F0FF"], logo: ["logos/aespa.svg", 2.7],
     look: {
@@ -166,7 +178,15 @@ window.GROUPS = {
       tiers: { S: ["#FF4A00", "#fff"], A: ["#FFB000", "#2A1003"], B: ["#FFE08A", "#2A1003"], C: ["#B7D5DE", "#2A1003"], D: ["#2A1003", "#fff"] },
     },
   },
-  tws: { name: "TWS", team: "boys", tile: ["#EAF6FF", "#0A46E0"], logo: ["logos/tws.svg", 3.12] },
+  tws: { name: "TWS", team: "boys", tile: ["#EAF6FF", "#0A46E0"], logo: ["logos/tws.svg", 3.12],
+    look: {
+      color: "#CDE8FF", fonts: "Manrope:wght@800&family=Lilita+One&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '800 {}px "Manrope", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Lilita One", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: cat, letter: 0.4, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#E4F3FF", "#B9DDFF"], row: "#FFFFFF", rowOver: "#F1F8FF", ink: "#0A2E8A", surface: "#FFFFFF", accent: "#0A46E0", focus: "#0A46E0", button: "#0A46E0", onButton: "#FFFFFF",
+      tiers: { S: ["#0A46E0", "#FFFFFF"], A: ["#4FB3FF", "#062A6B"], B: ["#FFE36B", "#0A2E8A"], C: ["#D3E4F2", "#0A2E8A"], D: ["#7F92B0", "#FFFFFF"] },
+    },
+  },
   nctwish: {
     name: "NCT WISH", team: "boys", tile: ["#BFF03A", "#123A12"], logo: ["logos/nctwish.png", 1.371],
     look: {
@@ -220,10 +240,12 @@ if (location.hash.startsWith("#move=")) {
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
 const look = Object.hasOwn(GROUPS, g ?? "") && GROUPS[g].look;
 root.dataset.view = look ? "table" : "home";
-const fonts = look ? look.fonts : "Zen+Maru+Gothic:wght@500;700;900&family=Gowun+Dodum";
-document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fonts}&display=swap">`);
+const fonts = look ? look.fonts : "Zen+Maru+Gothic:wght@500;700;900";
+const more = LANG_FONT && `&family=${LANG_FONT.replaceAll(" ", "+")}:wght@500;700;900`;   // 選んだ言語の文字（lang.js）
+document.head.insertAdjacentHTML("beforeend", `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fonts}${more}&display=swap">`);
 // 文字の設定が届く前にカードを描くと、別の文字で描かれてしまうので、届いたかどうかを app.js に知らせる
 window.fontsReady = new Promise((done) => { document.head.lastElementChild.onload = document.head.lastElementChild.onerror = done; });
+if (LANG_FONT) root.style.setProperty("--say", `"${LANG_FONT}"`);
 if (!look) return;
 root.dataset.group = g;
 const set = (name, value) => root.style.setProperty(`--${name}`, value), kebab = (k) => k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());

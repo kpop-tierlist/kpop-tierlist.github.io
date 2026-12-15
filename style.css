@@ -8,7 +8,7 @@
 [data-view=table] body {
   display: flex; flex-direction: column; height: 100dvh; overflow: hidden;
   background: var(--bg); color: var(--ink);
-  font: 500 14px/1.5 var(--jp);
+  font: 500 14px/1.5 var(--say, var(--jp)), var(--jp);
 }
 button, a.button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -66,9 +66,15 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 0 8px 12px; }
   width: calc(var(--tile) * 1.15); height: calc(var(--tile) * 1.495); filter: drop-shadow(0 8px 10px #17246b66);
 }
 
-#scope { display: flex; gap: 4px; margin: 0 0 6px; }
-#scope button { background: none; padding: 7px 14px; border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--row); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin: 0 0 6px; }
+#scope { display: flex; gap: 4px; }
+#scope button { background: none; padding: 7px 12px; white-space: nowrap; border-radius: 99px; font-weight: 700; box-shadow: inset 0 0 0 2px var(--row); }
 #scope button[aria-pressed=true] { background: var(--row); }
+
+#lang { position: relative; flex: none; display: flex; align-items: center; gap: 5px; padding: 7px 4px; font-weight: 700; }
+#lang svg { width: 10px; }
+#lang select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+#lang:has(select:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
 
 .options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 4px; }
 .options label { display: flex; align-items: center; gap: 8px; font-weight: 700; padding: 8px 0; }
@@ -116,18 +122,21 @@ dialog img { display: block; max-width: 100%; max-height: 52dvh; margin: 0 auto 
   width: max-content; max-width: 90vw;
 }
 #toast.show { opacity: 1; }
+[lang=ko] body { word-break: keep-all; overflow-wrap: anywhere; }   /* 韓国語は単語の途中で改行しない */
+@media (max-width: 385px) { #scope button { padding-inline: 8px; } .top { font-size: 13px; } }
 @media (max-width: 385px) { header .primary { padding-inline: 13px; } #group-name { font-size: 22px; } }
 
 /* ---------- ホーム ---------- */
 [data-view=home] { --ink: #2A2140; --focus: #D01F68; --jp: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif; }
-[data-view=home] body { background: #fff; color: var(--ink); font: 500 16px/1.6 var(--jp); }
+[data-view=home] body { background: #fff; color: var(--ink); font: 500 16px/1.6 var(--say, var(--jp)), var(--jp); }
 #home { max-width: 1080px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom)); }
-#home h1 { font-weight: 700; font-size: clamp(24px, 7vw, 52px); line-height: 1.25; white-space: nowrap; }
+#home-lang { display: flex; flex-wrap: wrap; gap: 2px; margin: -12px 0 14px -10px; }
+#home-lang button { background: none; padding: 8px 10px; border-radius: 99px; font-size: 14px; line-height: 1.4; font-weight: 700; }
+#home-lang button[aria-pressed=true] { background: var(--ink); color: #fff; }
+#home h1 { font-weight: 700; font-size: clamp(22px, 7vw, 52px); line-height: 1.25; white-space: nowrap; }
 #home .lead { font-weight: 700; margin-top: 8px; }
 #home h2 { font-weight: 700; font-size: 22px; line-height: 1.3; margin: 40px 0 12px; }
 #home h3 { font-weight: 700; font-size: 15px; margin: 16px 0 6px; }
-#home [lang=ko] { display: block; font: 400 13px/1.45 "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-#home h2 [lang=ko], #home h3 [lang=ko] { display: inline; margin-left: 8px; }
 #home ul, #home ol { list-style: none; padding: 0; }
 /* ロゴだけを、間をあけて並べる（名前は入れない） */
 #groups ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
@@ -148,7 +157,6 @@ dialog img { display: block; max-width: 100%; max-height: 52dvh; margin: 0 auto 
 #scale-list svg { width: 116px; flex: none; overflow: visible; }
 #scale-list p { font-weight: 700; font-size: 17px; line-height: 1.35; }
 #home .credit { margin-top: 36px; padding: 0; }
-#home .credit [lang=ko] { font-size: 12px; }
 .rays { transform-origin: 60px 56px; }
 @media (prefers-reduced-motion: no-preference) { .rays { animation: turn 40s linear infinite; } @keyframes turn { to { transform: rotate(360deg); } } }
 @media (min-width: 700px) {

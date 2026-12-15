@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const groupId = document.documentElement.dataset.group;   // groups.js で決まる
 const group = await (await fetch(`data/${groupId}.json`)).json();
 const songs = new Map(group.songs.map((s) => [s.id, s]));
-const fullTitle = (s) => s.title + (s.version || s.member ? `（${s.version || s.member}）` : "");
+const fullTitle = (s) => s.title + (s.version || s.member ? (LANG === "ja" ? `（${s.version || s.member}）` : ` (${s.version || s.member})`) : "");
 
 /* ---------- 数える ---------- */
 // 「置いた・画像・シェア・保存」を、ページを1回開くごとに1件ずつ GoatCounter に知らせる。送るのは何をしたかとグループ名だけ
@@ -33,7 +33,7 @@ function load() {
   } catch { /* 壊れていたら最初から */ }
   return s;
 }
-function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { toast("この画面では保存できません"); } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { toast(say("noSave")); } }
 
 // 見せる曲。隠れた曲も、置いた場所は覚えたまま
 const visible = (id) => (state.scope === "main" ? songs.get(id).main : state.versions || !songs.get(id).version);
@@ -56,12 +56,12 @@ function place(id, tier, beforeId = null) {
 const markHTML = (t) => `<span class="mark">${markSVG(t)}<b style="color:${theme.tiers[t][1]}">${t}</b></span>`;
 $("group-name").textContent = group.name;
 $("group-name").classList.toggle("long", group.name.length > 13);
-document.title = `${group.name} ティアリスト`;
+document.title = `${group.name} ${say("tierList")}`;
 $("group-select").innerHTML = Object.entries(GROUPS).filter(([, t]) => t.look).map(([id, t]) => `<option value="${id}">${t.name}</option>`).join("");
 $("group-select").value = groupId;
 $("group-select").onchange = (e) => { location.search = `?g=${e.target.value}`; };
 $("tiers").innerHTML = TIERS.map((t) => `<div class="row" data-tier="${t}"><div class="label">${markHTML(t)}</div><div class="slot"></div></div>`).join("");
-$("panel-tiers").innerHTML = TIERS.map((t) => `<button data-put="${t}" aria-label="${t}に置く">${markHTML(t)}</button>`).join("");
+$("panel-tiers").innerHTML = TIERS.map((t) => `<button data-put="${t}" aria-label="${say("put", { x: t })}">${markHTML(t)}</button>`).join("");
 
 function makeCanvas(song, w) {
   const c = document.createElement("canvas");
@@ -96,7 +96,7 @@ function render() {
   $("show-versions").checked = state.versions;
   $("versions-label").hidden = state.scope === "main";
   for (const b of $("scope").children) b.setAttribute("aria-pressed", b.dataset.scope === state.scope);
-  $("dock-hint").textContent = `あと${rest.length}曲。タップするか、長押しして動かす`;
+  $("dock-hint").textContent = say("hint", { n: rest.length });
   $("dock").hidden = !!selected || !rest.length;
   $("panel").hidden = !selected;
   if (focusId && tiles.get(focusId)?.isConnected) tiles.get(focusId).focus({ preventScroll: true });
@@ -107,7 +107,7 @@ function renderPanel() {
   const s = songs.get(selected), t = tierOf(selected);
   if (panelId !== selected) { $("panel-tile").replaceChildren(makeCanvas(s, 84)); panelId = selected; }
   $("panel-title").textContent = fullTitle(s);
-  $("panel-release").textContent = `${s.release}（${s.date.slice(0, 4)}年）`;
+  $("panel-release").textContent = say("release", { x: s.release, n: s.date.slice(0, 4) });
   $("panel-link").href = s.link;
   $("play").hidden = !s.preview;
   for (const b of $("panel-tiers").children) b.setAttribute("aria-pressed", b.dataset.put === t);
@@ -115,8 +115,8 @@ function renderPanel() {
 }
 
 const count = (f) => group.songs.filter(f).length;
-$("scope").children[0].textContent = `全曲（${count((s) => !s.version)}）`;
-$("scope").children[1].textContent = `タイトル曲だけ（${count((s) => s.main)}）`;
+$("scope").children[0].textContent = say("all", { n: count((s) => !s.version) });
+$("scope").children[1].textContent = say("main", { n: count((s) => s.main) });
 $("scope").onclick = (e) => {
   const to = e.target.closest("[data-scope]")?.dataset.scope;
   if (!to || to === state.scope) return;
@@ -139,7 +139,7 @@ $("panel-tiers").onclick = (e) => {
   place(selected, to);
   if (from !== "pool") return render();
   const rest = pool();               // 続けて次の曲へ
-  if (!rest.length) toast("全部置けた！画像にしてシェアしよう");
+  if (!rest.length) toast(say("done"));
   select(rest[i] ?? rest[0] ?? null);
 };
 function shift(d) {
@@ -156,7 +156,7 @@ $("show-versions").onchange = (e) => {
   if (selected && !visible(selected)) select(null); else render();
 };
 $("reset").onclick = () => {
-  if (!confirm("置いた曲を全部戻します。いいですか？")) return;
+  if (!confirm(say("resetAsk"))) return;
   for (const t of TIERS) state.tiers[t] = [];
   save(); select(null);
 };
@@ -173,12 +173,12 @@ async function play() {
       const r = await (await fetch(`https://itunes.apple.com/lookup?id=${s.id}&country=jp`)).json();
       if (selected !== s.id) return;
       s.preview = r.results[0].previewUrl; audio.src = s.preview; await audio.play();
-    } catch { toast("試聴できませんでした"); }
+    } catch { toast(say("noPlay")); }
   }
 }
 function stop() { audio.pause(); }
 $("play").onclick = () => (audio.paused ? play() : stop());
-for (const ev of ["play", "pause", "ended"]) audio.addEventListener(ev, () => { $("play").textContent = audio.paused ? "試聴する" : "止める"; });
+for (const ev of ["play", "pause", "ended"]) audio.addEventListener(ev, () => { $("play").textContent = say(audio.paused ? "play" : "stop"); });
 
 /* ---------- 指・マウスで動かす ---------- */
 let drag = null, justDragged = false;
@@ -275,9 +275,9 @@ async function makeImage() {
   const size = Math.min(60, (W - pad * 2 - 240) / x.measureText(group.name).width * 60);   // 長いグループ名は小さくして1行に収める
   x.font = display(size); x.fillText(group.name, pad, 68);
   const nameW = x.measureText(group.name).width;
-  const jp = `900 34px ${theme.jp}`;
-  await document.fonts.load(jp, "ティアリスト").catch(() => {});
-  x.font = jp; x.fillText("ティアリスト", pad + nameW + 22, 68);
+  const jp = `900 34px ${LANG_FONT ? `"${LANG_FONT}", ` : ""}${theme.jp}`;
+  await document.fonts.load(jp, say("tierList")).catch(() => {});
+  x.font = jp; x.fillText(say("tierList"), pad + nameW + 22, 68);
   let y = 130, failed = 0;
   for (const r of rows) {
     const rh = height(r);
@@ -289,7 +289,7 @@ async function makeImage() {
     }
     y += rh + 10;
   }
-  if (failed) toast(`ジャケットが${failed}枚読み込めませんでした`);
+  if (failed) toast(say("noArt", { n: failed }));
   return new Promise((ok, ng) => c.toBlob((b) => (b ? ok(b) : ng(new Error("blob"))), "image/png"));
 }
 const MAX = 4;                                                  // Xは1つの投稿に画像4枚まで
@@ -318,49 +318,49 @@ const others = () => Object.keys(GROUPS).filter((id) => {
   try { return Object.values(JSON.parse(localStorage.getItem(`tier:${id}`)).tiers).some((l) => l.length); } catch { return false; }
 });
 $("make-image").onclick = async () => {
-  if (!hasSongs()) return toast("先に曲を1つ以上置いてね");
-  const b = $("make-image"); b.disabled = true; b.textContent = "作っています";
+  if (!hasSongs()) return toast(say("needOne"));
+  const b = $("make-image"); b.disabled = true; b.textContent = say("making");
   try {
     const mine = picture(groupId, await makeImage());
     pics.forEach((p) => URL.revokeObjectURL(p.url)); pics = [mine];
     const list = others();
-    $("more-text").textContent = list.length ? `ほかのグループも選ぶと、1つの投稿でまとめてシェアできるよ（${MAX}つまで）` : "ほかのグループの表も作ると、1つの投稿でまとめてシェアできるよ";
+    $("more-text").textContent = say(list.length ? "morePick" : "moreMake", { n: MAX });
     $("more-groups").innerHTML = list.map((id) => `<button data-add="${id}" aria-pressed="false">${GROUPS[id].name}</button>`).join("");
     await showPics();
     stop(); $("image-dialog").showModal(); tally("画像");
-  } catch { toast("画像にできませんでした。もう一度押してね"); }
-  finally { b.disabled = false; b.textContent = "画像にする"; }
+  } catch { toast(say("noImage")); }
+  finally { b.disabled = false; b.textContent = say("make"); }
 };
 $("more-groups").onclick = async (e) => {
   const b = e.target.closest("button"), id = b?.dataset.add;
   if (!b) return;
   const at = pics.findIndex((p) => p.id === id);
-  if (at < 0 && pics.length >= MAX) return note(`1つの投稿に付けられる画像は${MAX}枚まで。どれかを外してね`);
-  busy(true); note("作っています");
+  if (at < 0 && pics.length >= MAX) return note(say("tooMany", { n: MAX }));
+  busy(true); note(say("making"));
   try {
     if (at >= 0) URL.revokeObjectURL(pics.splice(at, 1)[0].url);
     else {
       const p = await otherImage(id);
-      if (!p) { note(`${GROUPS[id].name}は、今の設定だと見せる曲がないよ`); return; }
+      if (!p) { note(say("noSongs", { x: GROUPS[id].name })); return; }
       pics.push(p);
     }
     b.ariaPressed = at < 0;
     await showPics();
-  } catch { note("画像にできませんでした。もう一度押してね"); }
+  } catch { note(say("noImage")); }
   finally { busy(false); }
 };
 const busy = (on) => { for (const b of $("image-dialog").querySelectorAll("#more-groups button, #share")) b.disabled = on; $("download").inert = on; };
 async function showPics() {
   const many = pics.length > 1;
   $("results").classList.toggle("many", many);
-  $("results").innerHTML = pics.map((p) => `<img src="${p.url}" alt="できあがった${GROUPS[p.id].name}のティアリスト">`).join("");
+  $("results").innerHTML = pics.map((p) => `<img src="${p.url}" alt="${say("madeOf", { x: GROUPS[p.id].name })}">`).join("");
   sheet = many ? await combine() : pics[0].file;
   canShare = !!navigator.canShare?.({ files: pics.map((p) => p.file) });
   toPhotos = IOS && canShare;
   if ($("download").href.startsWith("blob:")) URL.revokeObjectURL($("download").href);
   $("download").href = URL.createObjectURL(sheet); $("download").download = sheet.name;
-  $("download").textContent = toPhotos ? "写真に保存" : "画像を保存する";
-  note(canShare ? "「画像つきでシェア」を押して、Xを選んでね" : "「画像つきでシェア」を押すと、画像をコピーしてXを開くよ");
+  $("download").textContent = say(toPhotos ? "toPhotos" : "download");
+  note(say(canShare ? "sharePhone" : "sharePC"));
 }
 // パソコンで一度に貼り付けられるのは1枚だけなので、2列に並べた1枚にする
 async function combine() {
@@ -383,8 +383,8 @@ async function combine() {
 }
 const note = (text) => { $("image-note").textContent = text; };
 // 自動で入れるのはハッシュタグとリンクだけ。文章は本人が書く（「K-Pop」の「-」はXだとタグが切れるので入れない）
-const postText = () => `#KPOPティアリスト\n${new URL(pics.length > 1 ? "./" : `?g=${groupId}`, location.href)}`;
-const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note("シェアできませんでした。画像を保存してね"); });
+const postText = () => `${say("tags")}\n${new URL(pics.length > 1 ? "./" : `?g=${groupId}`, location.href)}`;
+const share = (data) => navigator.share(data).catch((e) => { if (e.name !== "AbortError") note(say("noShare")); });
 const files = () => pics.map((p) => p.file);
 // 共有メニューでXを選ぶと、画像・ハッシュタグ・リンクをまとめて渡せる
 $("share").onclick = () => { canShare ? share({ files: files(), text: postText() }) : openX(); tally("シェア"); };
@@ -392,7 +392,7 @@ $("share").onclick = () => { canShare ? share({ files: files(), text: postText()
 $("download").onclick = (e) => {
   tally("保存");
   if (!toPhotos) return;
-  e.preventDefault(); note("メニューの「画像を保存」を押すと、写真アプリに入るよ"); share({ files: files() });
+  e.preventDefault(); note(say("savePhone")); share({ files: files() });
 };
 // 共有メニューがないパソコンではXを直接開く。この開き方では画像を付けられないので、先に画像をコピーしておく
 async function openX() {
@@ -403,7 +403,7 @@ async function openX() {
   } catch {}
   const link = `https://x.com/intent/post?text=${encodeURIComponent(postText())}`, opened = window.open(link, "_blank");
   if (opened) opened.opener = null;
-  note(copied ? "画像をコピーしたよ。Xの投稿画面で貼り付けてね" : "画像はコピーできませんでした。保存してXで付けてね");
+  note(say(copied ? "copied" : "notCopied"));
   if (!opened) location.href = link;                          // 新しいタブを止められたら、このページのまま開く
 }
 $("dialog-close").onclick = () => $("image-dialog").close();

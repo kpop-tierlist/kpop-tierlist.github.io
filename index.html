@@ -18,98 +18,104 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 92'><path fill='%23FF4F93' d='M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="style.css?v=18">
-<script src="groups.js?v=18"></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="lang.js?v=1"></script>
+<script src="groups.js?v=20"></script>
 </head>
 <body>
 
 <div id="home">
-  <h1>K-Popティアリストメーカー</h1>
-  <p class="lead">好きなグループの曲を並べて、画像にしよう<span lang="ko">좋아하는 그룹의 곡을 줄 세우고 이미지로 만들어요</span></p>
+  <div id="home-lang" role="group" data-label="language"></div>
+  <h1 data-say="siteTitle">K-Popティアリストメーカー</h1>
+  <p class="lead" data-say="lead">好きなグループの曲を並べて、画像にしよう</p>
 
   <section aria-labelledby="pick">
-    <h2 id="pick">グループを選ぶ<span lang="ko">그룹 선택</span></h2>
+    <h2 id="pick" data-say="pick">グループを選ぶ</h2>
     <nav id="groups"></nav>
   </section>
 
   <section aria-labelledby="how">
-    <h2 id="how">使い方<span lang="ko">사용법</span></h2>
+    <h2 id="how" data-say="how">使い方</h2>
     <ol>
-      <li>グループを選ぶ<span lang="ko">그룹을 골라요</span></li>
-      <li>曲をタップして、SからDに置く<span lang="ko">곡을 눌러 S~D에 놓아요</span></li>
-      <li>画像にして、「画像つきでシェア」からXに投稿<span lang="ko">이미지로 만들고 공유 메뉴에서 X에 올려요</span></li>
+      <li data-say="how1">グループを選ぶ</li>
+      <li data-say="how2">曲をタップして、SからDに置く</li>
+      <li data-say="how3">画像にして、「画像つきでシェア」からXに投稿</li>
     </ol>
   </section>
 
   <section aria-labelledby="scale">
-    <h2 id="scale">SからDのめやす<span lang="ko">S~D 기준</span></h2>
+    <h2 id="scale" data-say="scale">SからDのめやす</h2>
     <ul id="scale-list"></ul>
   </section>
-  <p class="credit">曲名・ジャケット・試聴はApple Music、ロゴは各グループのものです。ファンが作った非公式のページです。<span lang="ko">팬이 만든 비공식 페이지입니다.</span></p>
+  <p class="credit" data-say="credit">曲名・ジャケット・試聴はApple Music、ロゴは各グループのものです。ファンが作った非公式のページです。</p>
 </div>
 
 <header>
-  <a id="to-home" href="./" aria-label="ホームに戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a>
+  <a id="to-home" href="./" data-label="toHome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 4l8 7.5V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></a>
   <div class="group">
     <h1><span id="group-name"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
-    <select id="group-select" aria-label="グループを選ぶ"></select>
+    <select id="group-select" data-label="pick"></select>
   </div>
-  <button id="make-image" class="primary">画像にする</button>
+  <button id="make-image" class="primary" data-say="make">画像にする</button>
 </header>
 
 <main id="board">
-  <div id="scope" role="group" aria-label="並べる曲">
+  <div class="top">
+  <div id="scope" role="group" data-label="scope">
     <button data-scope="all"></button><button data-scope="main"></button>
+  </div>
+  <div id="lang"><span id="lang-name"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><select id="lang-select" data-label="language"></select></div>
   </div>
   <div id="tiers"></div>
   <div class="options">
-    <label id="versions-label"><input type="checkbox" id="show-versions"> 日本語版・リミックスなども入れる</label>
-    <button id="reset" class="plain">最初からやり直す</button>
+    <label id="versions-label"><input type="checkbox" id="show-versions"> <span data-say="versions">日本語版・リミックスなども入れる</span></label>
+    <button id="reset" class="plain" data-say="reset">最初からやり直す</button>
   </div>
-  <p class="credit">曲名・ジャケット・試聴はApple Music、ロゴは各グループのものです。ファンが作った非公式のページです。</p>
+  <p class="credit" data-say="credit">曲名・ジャケット・試聴はApple Music、ロゴは各グループのものです。ファンが作った非公式のページです。</p>
 </main>
 
-<section id="dock" aria-label="まだ置いていない曲">
+<section id="dock" data-label="dock">
   <p id="dock-hint"></p>
   <div id="pool" data-tier="pool"></div>
 </section>
 
-<section id="panel" aria-label="選んだ曲" hidden>
+<section id="panel" data-label="panel" hidden>
   <div class="panel-top">
     <div id="panel-tile"></div>
     <div class="panel-info">
       <h2 id="panel-title"></h2>
       <p id="panel-release"></p>
       <div class="panel-links">
-        <button id="play" class="primary">試聴する</button>
-        <a id="panel-link" target="_blank" rel="noopener">Apple Musicで開く</a>
+        <button id="play" class="primary" data-say="play">試聴する</button>
+        <a id="panel-link" target="_blank" rel="noopener" data-say="apple">Apple Musicで開く</a>
       </div>
     </div>
-    <button id="panel-close" class="plain" aria-label="閉じる">✕</button>
+    <button id="panel-close" class="plain" data-label="close">✕</button>
   </div>
   <div id="panel-tiers"></div>
   <div id="panel-move">
-    <button id="move-prev" class="plain">前へ</button>
-    <button id="move-next" class="plain">後ろへ</button>
-    <button id="remove" class="plain">表から外す</button>
+    <button id="move-prev" class="plain" data-say="prev">前へ</button>
+    <button id="move-next" class="plain" data-say="next">後ろへ</button>
+    <button id="remove" class="plain" data-say="remove">表から外す</button>
   </div>
 </section>
 
-<dialog id="image-dialog" aria-label="できた画像">
+<dialog id="image-dialog" data-label="made">
   <div id="results"></div>
   <div id="more"><p id="more-text"></p><div id="more-groups"></div></div>
   <p id="image-note" role="status"></p>
   <div class="dialog-buttons">
-    <button id="share" class="primary">画像つきでシェア</button>
-    <a id="download" class="button">画像を保存する</a>
-    <button id="dialog-close" class="plain">閉じる</button>
+    <button id="share" class="primary" data-say="share">画像つきでシェア</button>
+    <a id="download" class="button" data-say="download">画像を保存する</a>
+    <button id="dialog-close" class="plain" data-say="close">閉じる</button>
   </div>
 </dialog>
 
 <div id="toast" role="status"></div>
 <audio id="audio" preload="none"></audio>
+<script>sayAll();</script>
 <script type="module">
-  import(document.documentElement.dataset.view === "home" ? "./home.js?v=15" : "./app.js?v=17");
+  import(document.documentElement.dataset.view === "home" ? "./home.js?v=16" : "./app.js?v=18");
 </script>
 <!-- アクセス数（GoatCounter）。どのグループの表かだけを数える -->
 <script>
