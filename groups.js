@@ -79,6 +79,24 @@ window.GROUPS = {
       tiers: { S: ["#C9A2FF", "#2A0F4F"], A: ["#9B5CF0", "#FFFFFF"], B: ["#F2E9FF", "#2A0F4F"], C: ["#8A7FA3", "#FFFFFF"], D: ["#5A4478", "#FFFFFF"] },
     },
   },
+  newjeans: { name: "NewJeans", team: "girls", tile: ["#DCEBFF", "#1D2F8F"], logo: ["logos/newjeans.png", 1.944], soon: true,
+    look: {
+      color: "#EAF3FF", fonts: "Outfit:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '900 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: circle, letter: 0.36, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#EAF3FF", "#CFE2FF"], row: "#F5F9FF", rowOver: "#E3EEFF", ink: "#1D2F8F", surface: "#FFFFFF", accent: "#2F6BFF", focus: "#2F6BFF", button: "#1D2F8F", onButton: "#FFFFFF",
+      tiers: { S: ["#1D2F8F", "#FFFFFF"], A: ["#4F7DF5", "#FFFFFF"], B: ["#9DC0FF", "#1D2F8F"], C: ["#D6E4FA", "#1D2F8F"], D: ["#7C88A8", "#FFFFFF"] },
+    },
+  },
+  izone: { name: "IZ*ONE", team: "girls", tile: ["linear-gradient(135deg, #F7A7C8, #B9A0EC)", "#FFFFFF"], logo: ["logos/izone.png", 2.446], soon: true,
+    look: {
+      color: "#FFF0F7", fonts: "Quicksand:wght@700&family=Fredoka:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Quicksand", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '600 {}px "Fredoka", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: circle, letter: 0.36, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#FFF0F7", "#EBDFFF"], row: "#FFF8FC", rowOver: "#FBE8F3", ink: "#5A2A6E", surface: "#FFFFFF", accent: "#EE5A9C", focus: "#EE5A9C", button: "#EE5A9C", onButton: "#FFFFFF",
+      tiers: { S: ["#EE5A9C", "#FFFFFF"], A: ["#F7A7C8", "#5A2A6E"], B: ["#C9B4F2", "#5A2A6E"], C: ["#E9E0F2", "#5A2A6E"], D: ["#8A6A9E", "#FFFFFF"] },
+    },
+  },
   itzy: { name: "ITZY", team: "girls", tile: ["#FF2E88", "#FFFFFF"], logo: ["logos/itzy.png", 1.593],
     look: {
       color: "#E0156E", fonts: "Montserrat:wght@700&family=Anton&family=Zen+Kaku+Gothic+New:wght@500;700;900",
@@ -173,6 +191,15 @@ window.GROUPS = {
       shape: cube, letter: 0.36, max: 0.19, maxSmall: 0.145, lead: 1.08,
       bg: ["#173D24", "#0D2616"], row: "#1F4A2D", rowOver: "#285A38", ink: "#E4F06A", surface: "#0B1F12", accent: "#C6F432", focus: "#C6F432", button: "#C6F432", onButton: "#173D24",
       tiers: { S: ["#C6F432", "#173D24"], A: ["#7BE0A0", "#173D24"], B: ["#F2F7D0", "#173D24"], C: ["#8FA596", "#173D24"], D: ["#4A7A57", "#E4F06A"] },
+    },
+  },
+  nct127: { name: "NCT 127", team: "boys", tile: ["#161616", "#E9D8B4"], logo: ["logos/nct127.png", 1.203], soon: true,
+    look: {
+      color: "#1C1C1C", fonts: "Inter:wght@700&family=Bebas+Neue&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Inter", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Bebas Neue", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: circle, letter: 0.36, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#1C1C1C", "#0E0E0E"], row: "#262626", rowOver: "#303030", ink: "#F2E6CC", surface: "#0A0A0A", accent: "#D9B877", focus: "#D9B877", button: "#D9B877", onButton: "#161616",
+      tiers: { S: ["#D9B877", "#161616"], A: ["#F2E6CC", "#161616"], B: ["#9C9C9C", "#161616"], C: ["#5A5A5A", "#F2E6CC"], D: ["#E2483D", "#FFFFFF"] },
     },
   },
   straykids: {
@@ -304,8 +331,8 @@ if (location.hash.startsWith("#move=")) {
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
 // 世代（ホームの絞り込み用）。分け方はファンの間でも意見が分かれるので、ここで決める
 const GEN = {
-  3: ["redvelvet", "nctdream"],
-  4: ["straykids", "idle", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
+  3: ["redvelvet", "nctdream", "nct127", "izone"],
+  4: ["newjeans", "straykids", "idle", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
   5: ["boynextdoor", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
 };
 for (const [n, ids] of Object.entries(GEN)) for (const id of ids) GROUPS[id].gen = Number(n);
