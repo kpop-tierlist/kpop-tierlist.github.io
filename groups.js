@@ -61,7 +61,7 @@ const bowRing = { path: ["M88.0 40.0A38 38 0 1 1 12.0 40.0A38 38 0 1 1 88.0 40.0
 // 立方体（NCT DREAM。NCTのペンライトの形）
 const cube = { path: "M50 0L89.8 23V69L50 92L10.2 69V23Z", shine: [["M50 0L89.8 23L50 46L10.2 23Z", 0.35], ["M50 46L89.8 23V69L50 92Z", -0.15]], letterY: 0.124, shift: "0" };
 window.GROUPS = {
-  redvelvet: { name: "Red Velvet", team: "girls", tile: ["#FFB7A8", "#4A0A14"], logo: ["logos/redvelvet.svg", 3.6, 1.2], soon: true,
+  redvelvet: { name: "Red Velvet", team: "girls", tile: ["#FFB7A8", "#4A0A14"], logo: ["logos/redvelvet.svg", 3.6, 1.2],
     look: {
       color: "#FFB7A8", fonts: "DM+Sans:wght@700&family=Abril+Fatface&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "DM Sans", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Abril Fatface", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -70,7 +70,7 @@ window.GROUPS = {
       tiers: { S: ["#E8344E", "#4A0A14"], A: ["#FF8A7A", "#4A0A14"], B: ["#FFB59F", "#4A0A14"], C: ["#C9B3B0", "#4A0A14"], D: ["#6E2230", "#4A0A14"] },   // 文字は輪の中（背景の上）なので全部こげ茶
     },
   },
-  idle: { name: "i-dle", team: "girls", tile: ["#3B1E5C", "#F5EDFF"], logo: ["logos/idle.svg", 2.939], soon: true,
+  idle: { name: "i-dle", team: "girls", tile: ["#3B1E5C", "#F5EDFF"], logo: ["logos/idle.svg", 2.939],
     look: {
       color: "#3B1E5C", fonts: "Outfit:wght@700&family=Unbounded:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '800 {}px "Unbounded", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -195,7 +195,7 @@ window.GROUPS = {
       tiers: { S: ["#FFD43A", "#0C2E66"], A: ["#4FA8F5", "#0C2E66"], B: ["#8BE3AF", "#0C2E66"], C: ["#CFE0F1", "#0C2E66"], D: ["#0C2E66", "#fff"] },
     },
   },
-  treasure: { name: "TREASURE", team: "boys", tile: ["#0E1F5B", "#FFFFFF"], logo: ["logos/treasure.png", 1.331, 1.35], soon: true,
+  treasure: { name: "TREASURE", team: "boys", tile: ["#0E1F5B", "#FFFFFF"], logo: ["logos/treasure.png", 1.331, 1.35],
     look: {
       color: "#0E1F5B", fonts: "Sora:wght@700&family=Russo+One&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Sora", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Russo One", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
