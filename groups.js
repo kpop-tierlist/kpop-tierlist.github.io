@@ -61,7 +61,7 @@ const bowRing = { path: ["M88.0 40.0A38 38 0 1 1 12.0 40.0A38 38 0 1 1 88.0 40.0
 // 立方体（NCT DREAM。NCTのペンライトの形）
 const cube = { path: "M50 0L89.8 23V69L50 92L10.2 69V23Z", shine: [["M50 0L89.8 23L50 46L10.2 23Z", 0.35], ["M50 46L89.8 23V69L50 92Z", -0.15]], letterY: 0.124, shift: "0" };
 window.GROUPS = {
-  redvelvet: { name: "Red Velvet", team: "girls", tile: ["#FFB7A8", "#4A0A14"], logo: ["logos/redvelvet.svg", 3.6], soon: true,
+  redvelvet: { name: "Red Velvet", team: "girls", tile: ["#FFB7A8", "#4A0A14"], logo: ["logos/redvelvet.svg", 3.6, 1.2], soon: true,
     look: {
       color: "#FFB7A8", fonts: "DM+Sans:wght@700&family=Abril+Fatface&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "DM Sans", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Abril Fatface", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
