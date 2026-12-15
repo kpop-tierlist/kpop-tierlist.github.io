@@ -79,7 +79,7 @@ window.GROUPS = {
       tiers: { S: ["#C9A2FF", "#2A0F4F"], A: ["#9B5CF0", "#FFFFFF"], B: ["#F2E9FF", "#2A0F4F"], C: ["#8A7FA3", "#FFFFFF"], D: ["#5A4478", "#FFFFFF"] },
     },
   },
-  newjeans: { name: "NewJeans", team: "girls", tile: ["#DCEBFF", "#1D2F8F"], logo: ["logos/newjeans.png", 1.944], soon: true,
+  newjeans: { name: "NewJeans", team: "girls", tile: ["#DCEBFF", "#1D2F8F"], logo: ["logos/newjeans.png", 1.944, 1.45], soon: true,
     look: {
       color: "#EAF3FF", fonts: "Outfit:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '900 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
