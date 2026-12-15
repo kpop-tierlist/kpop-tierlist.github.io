@@ -4,7 +4,8 @@ const $ = (id) => document.getElementById(id);
 const all = Object.entries(GROUPS);
 const title = (key) => `<h3>${say(key)}</h3>`;
 // 横長でも縦長でも、ロゴの見た目の大きさがそろうようにする
-const face = ({ tile: [bg, ink], logo: [src, ratio] }) => `<span class="face" style="background:${bg};color:${ink}"><span class="logo" style="--logo:url(${src});--ratio:${ratio};width:${Math.min(83, Math.sqrt(ratio) * 36)}%"></span></span>`;
+const face = ({ tile: [bg, ink], logo: [src, ratio, zoom = 1] }) =>   // zoom：小さく見えるロゴだけ大きくする
+  `<span class="face" style="background:${bg};color:${ink}"><span class="logo" style="--logo:url(${src});--ratio:${ratio};width:${Math.min(83, Math.sqrt(ratio) * 36 * zoom)}%"></span></span>`;
 const cards = (team) => `<ul>${all.filter(([, g]) => g.look && g.team === team).map(([id, g]) => `<li><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`).join("")}</ul>`;
 const soon = all.filter(([, g]) => !g.look);
 $("groups").innerHTML = title("girls") + cards("girls") + title("boys") + cards("boys")

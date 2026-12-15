@@ -195,7 +195,7 @@ window.GROUPS = {
       tiers: { S: ["#FFD43A", "#0C2E66"], A: ["#4FA8F5", "#0C2E66"], B: ["#8BE3AF", "#0C2E66"], C: ["#CFE0F1", "#0C2E66"], D: ["#0C2E66", "#fff"] },
     },
   },
-  treasure: { name: "TREASURE", team: "boys", tile: ["#0E1F5B", "#FFFFFF"], logo: ["logos/treasure.png", 1.331], soon: true,
+  treasure: { name: "TREASURE", team: "boys", tile: ["#0E1F5B", "#FFFFFF"], logo: ["logos/treasure.png", 1.331, 1.35], soon: true,
     look: {
       color: "#0E1F5B", fonts: "Sora:wght@700&family=Russo+One&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Sora", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Russo One", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -214,7 +214,7 @@ window.GROUPS = {
       tiers: { S: ["#D8232F", "#fff"], A: ["#E6C98F", "#161C2B"], B: ["#F3EEE2", "#161C2B"], C: ["#8E99B3", "#0D111C"], D: ["#465170", "#fff"] },
     },
   },
-  boynextdoor: { name: "BOYNEXTDOOR", team: "boys", tile: ["#FFD84A", "#1C1A14"], logo: ["logos/boynextdoor.svg", 0.933], soon: true,
+  boynextdoor: { name: "BOYNEXTDOOR", team: "boys", tile: ["#FFD84A", "#1C1A14"], logo: ["logos/boynextdoor.svg", 0.933, 1.25], soon: true,
     look: {
       color: "#FFD84A", fonts: "Nunito:wght@800&family=Luckiest+Guy&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '800 {}px "Nunito", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Luckiest Guy", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
