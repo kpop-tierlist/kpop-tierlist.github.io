@@ -302,6 +302,13 @@ if (location.hash.startsWith("#move=")) {
 
 // リンクの ?g= があればその表、なければホーム
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
+// 世代（ホームの絞り込み用）。分け方はファンの間でも意見が分かれるので、ここで決める
+const GEN = {
+  3: ["redvelvet", "nctdream"],
+  4: ["straykids", "idle", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
+  5: ["boynextdoor", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
+};
+for (const [n, ids] of Object.entries(GEN)) for (const id of ids) GROUPS[id].gen = Number(n);
 // soon: true のグループは「準備中」として出す（表はできていて、公開のときに soon を消すだけ）
 for (const t of Object.values(GROUPS)) if (t.soon) { t.ready = t.look; delete t.look; }
 const look = Object.hasOwn(GROUPS, g ?? "") && GROUPS[g].look;

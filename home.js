@@ -6,10 +6,29 @@ const title = (key) => `<h3>${say(key)}</h3>`;
 // 横長でも縦長でも、ロゴの見た目の大きさがそろうようにする
 const face = ({ tile: [bg, ink], logo: [src, ratio, zoom = 1] }) =>   // zoom：小さく見えるロゴだけ大きくする
   `<span class="face" style="background:${bg};color:${ink}"><span class="logo" style="--logo:url(${src});--ratio:${ratio};width:${Math.min(83, Math.sqrt(ratio) * 36 * zoom)}%"></span></span>`;
-const cards = (team) => `<ul>${all.filter(([, g]) => g.look && g.team === team).map(([id, g]) => `<li><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`).join("")}</ul>`;
-const soon = all.filter(([, g]) => !g.look);
-$("groups").innerHTML = title("girls") + cards("girls") + title("boys") + cards("boys")
-  + (soon.length ? title("soon") + `<ul class="soon">${soon.map(([, g]) => `<li role="img" aria-label="${g.name}">${face(g)}</li>`).join("")}</ul>` : "");
+// 世代でしぼる。押してもページは移らず、その場でロゴが入れかわる（対応しているブラウザではなめらかに動く）
+let gen = 0;                                                     // 0＝全部
+const pick = ([, g]) => !gen || g.gen === gen;
+const name = (id) => `style="view-transition-name:g-${id}"`;
+const cards = (team) => all.filter(([, g]) => g.look && g.team === team).filter(pick);
+const list = (key, items, cls = "") => items.length ? `<h3 style="view-transition-name:h-${key}">${say(key)}</h3><ul${cls}>${items.join("")}</ul>` : "";
+const render = () => {
+  const soon = all.filter(([, g]) => !g.look).filter(pick);
+  $("groups").innerHTML = list("girls", cards("girls").map(([id, g]) => `<li ${name(id)}><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`))
+    + list("boys", cards("boys").map(([id, g]) => `<li ${name(id)}><a href="?g=${id}" aria-label="${g.name}">${face(g)}</a></li>`))
+    + list("soon", soon.map(([id, g]) => `<li ${name(id)} role="img" aria-label="${g.name}">${face(g)}</li>`), ' class="soon"');
+  for (const b of $("gen").children) b.setAttribute("aria-pressed", String(Number(b.dataset.gen) === gen));
+};
+$("gen").setAttribute("aria-label", say("gen"));
+$("gen").innerHTML = [0, 3, 4, 5].map((n) => `<button data-gen="${n}">${say(n ? "gen" + n : "genAll")}</button>`).join("");
+$("gen").onclick = (e) => {
+  const b = e.target.closest("button"); if (!b || Number(b.dataset.gen) === gen) return;
+  gen = Number(b.dataset.gen);
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !still) document.startViewTransition(render).ready.catch(() => {});   // 続けて押したときに前の動きが飛ばされても困らない
+  else render();
+};
+render();
 
 /* ---------- めやすのイラスト：曲がハートにどれだけ刺さったか ---------- */
 const INK = "#2A2140";
