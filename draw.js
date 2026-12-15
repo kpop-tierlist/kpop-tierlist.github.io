@@ -21,12 +21,13 @@ export function loadArt(song) {
 
 export function markSVG(tier) {
   const [fill] = theme.tiers[tier], { path, shine } = theme.shape;
-  return `<svg viewBox="0 0 100 92" aria-hidden="true"><path d="${path}" fill="${fill}"/>${shine.map(([d, v]) => `<path d="${d}" fill="${v > 0 ? "#fff" : "#000"}" opacity="${Math.abs(v)}"/>`).join("")}</svg>`;
+  const body = Array.isArray(path) ? path.map((d) => `<path d="${d}" fill="${fill}" fill-rule="evenodd"/>`).join("") : `<path d="${path}" fill="${fill}"/>`;   // 配列なら部品ごとに塗る（重なっても穴があかない）
+  return `<svg viewBox="0 0 100 92" aria-hidden="true">${body}${shine.map(([d, v]) => `<path d="${d}" fill="${v > 0 ? "#fff" : "#000"}" opacity="${Math.abs(v)}"/>`).join("")}</svg>`;
 }
 export function drawMark(x, cx, cy, w, tier) {
   const [fill, ink] = theme.tiers[tier], { path, shine, letterY } = theme.shape;
   x.save(); x.translate(cx - w / 2, cy - w * 0.46); x.scale(w / 100, w / 100);
-  x.fillStyle = fill; x.fill(new Path2D(path));
+  x.fillStyle = fill; if (Array.isArray(path)) for (const d of path) x.fill(new Path2D(d), "evenodd"); else x.fill(new Path2D(path));
   for (const [d, v] of shine) { x.globalAlpha = Math.abs(v); x.fillStyle = v > 0 ? "#fff" : "#000"; x.fill(new Path2D(d)); }
   x.restore();
   x.save(); x.fillStyle = ink; x.textAlign = "center"; x.textBaseline = "alphabetic";
