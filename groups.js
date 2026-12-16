@@ -356,8 +356,8 @@ if (location.hash.startsWith("#move=")) {
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
 // 世代（ホームの絞り込み用）。分け方はファンの間でも意見が分かれるので、ここで決める
 const GEN = {
-  3: ["redvelvet", "seventeen", "nctdream", "nct127", "izone"],
-  4: ["newjeans", "straykids", "ateez", "idle", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
+  3: ["redvelvet", "seventeen", "nctdream", "nct127"],
+  4: ["newjeans", "straykids", "ateez", "idle", "izone", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
   5: ["boynextdoor", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
 };
 for (const [n, ids] of Object.entries(GEN)) for (const id of ids) GROUPS[id].gen = Number(n);
