@@ -4,6 +4,8 @@
 (() => {
 // 丸にハートの耳（TWICE）
 const lovely = { path: ["M50 23A33 33 0 1 1 50 89A33 33 0 1 1 50 23Z", "M32.3 29.4C21.4 27.2 15.0 24.9 12.5 19.5C10.4 15.1 12.4 10.9 16.2 9.1C19.0 7.8 21.6 8.6 23.3 10.1C23.3 7.8 24.4 5.3 27.1 4.0C30.9 2.3 35.4 3.5 37.5 7.8C40.0 13.3 37.7 19.6 32.3 29.4Z", "M67.7 29.4C62.3 19.6 60.0 13.3 62.5 7.8C64.6 3.5 69.1 2.3 72.9 4.0C75.6 5.3 76.7 7.8 76.7 10.1C78.4 8.6 81.0 7.8 83.8 9.1C87.6 10.9 89.6 15.1 87.5 19.5C85.0 24.9 78.6 27.2 67.7 29.4Z"], shine: [["M24 44A33 33 0 0 1 76 44Z", 0.25]], letterY: 0.253, shift: "13cqw" };
+// オオカミの顔（&TEAM）
+const wolf = { path: "M12 2L34 24L66 24L88 2L92 42Q92 76 50 90Q8 76 8 42Z", shine: [["M12 2L34 24 22 30 10 40Z", 0.3], ["M88 2L66 24 78 30 90 40Z", 0.3]], letterY: 0.253, shift: "13cqw" };
 const heart = { path: "M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z", shine: [], letterY: 0.13, shift: "-2px" };
 // カットした宝石。shine は面の光り方 [形, 明るさ]
 const gem = {
@@ -229,6 +231,15 @@ window.GROUPS = {
       tiers: { S: ["#6FE03C", "#111111"], A: ["#A9F07A", "#111111"], B: ["#D7F5C0", "#111111"], C: ["#5C7A55", "#F2E6CC"], D: ["#2F4A2B", "#F2E6CC"] },
     },
   },
+  andteam: { name: "&TEAM", team: "boys", tile: ["#161B2E", "#FFFFFF"], logo: ["logos/andteam.png", 4.6], soon: true,
+    look: {
+      color: "#161B2E", fonts: "Barlow+Condensed:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Barlow Condensed", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: wolf, letter: 0.4, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#1A2036", "#0B0F1C"], row: "#1F2539", rowOver: "#283049", ink: "#E4E8F0", surface: "#0E1222", accent: "#F2C14E", focus: "#F2C14E", button: "#F2C14E", onButton: "#161B2E",
+      tiers: { S: ["#F2C14E", "#1E2433"], A: ["#E4E8F0", "#1E2433"], B: ["#7D9BE0", "#0E1530"], C: ["#5B6788", "#FFFFFF"], D: ["#3A4360", "#E4E8F0"] },
+    },
+  },
   straykids: {
     name: "Stray Kids", team: "boys", tile: ["#17080A", "#FF3140"], logo: ["logos/straykids.svg", 1.944],
     look: {
@@ -368,7 +379,7 @@ const root = document.documentElement, g = new URLSearchParams(location.search).
 // 世代（ホームの絞り込み用）。分け方はファンの間でも意見が分かれるので、ここで決める
 const GEN = {
   3: ["twice", "redvelvet", "seventeen", "nctdream", "nct127"],
-  4: ["newjeans", "straykids", "ateez", "idle", "izone", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
+  4: ["newjeans", "straykids", "andteam", "ateez", "idle", "izone", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
   5: ["boynextdoor", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
 };
 for (const [n, ids] of Object.entries(GEN)) for (const id of ids) GROUPS[id].gen = Number(n);
