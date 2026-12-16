@@ -6,6 +6,8 @@
 const lovely = { path: ["M50 23A33 33 0 1 1 50 89A33 33 0 1 1 50 23Z", "M32.3 29.4C21.4 27.2 15.0 24.9 12.5 19.5C10.4 15.1 12.4 10.9 16.2 9.1C19.0 7.8 21.6 8.6 23.3 10.1C23.3 7.8 24.4 5.3 27.1 4.0C30.9 2.3 35.4 3.5 37.5 7.8C40.0 13.3 37.7 19.6 32.3 29.4Z", "M67.7 29.4C62.3 19.6 60.0 13.3 62.5 7.8C64.6 3.5 69.1 2.3 72.9 4.0C75.6 5.3 76.7 7.8 76.7 10.1C78.4 8.6 81.0 7.8 83.8 9.1C87.6 10.9 89.6 15.1 87.5 19.5C85.0 24.9 78.6 27.2 67.7 29.4Z"], shine: [["M24 44A33 33 0 0 1 76 44Z", 0.25]], letterY: 0.253, shift: "13cqw" };
 // オオカミの顔（&TEAM）
 const wolf = { path: "M12 2L34 24L66 24L88 2L92 42Q92 76 50 90Q8 76 8 42Z", shine: [["M12 2L34 24 22 30 10 40Z", 0.3], ["M88 2L66 24 78 30 90 40Z", 0.3]], letterY: 0.253, shift: "13cqw" };
+// 香水のびん（RESCENE）
+const perfume = { path: "M40 2H60V14H40ZM44 14H56V22H44ZM16 30Q16 22 26 22H74Q84 22 84 30V80Q84 90 74 90H26Q16 90 16 80Z", shine: [["M22 30Q22 27 27 27H36L26 84Q22 84 22 80Z", 0.35]], letterY: 0.253, shift: "13cqw" };
 const heart = { path: "M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z", shine: [], letterY: 0.13, shift: "-2px" };
 // カットした宝石。shine は面の光り方 [形, 明るさ]
 const gem = {
@@ -183,6 +185,15 @@ window.GROUPS = {
       shape: bubble, letter: 0.42, max: 0.19, maxSmall: 0.145, lead: 1.08,
       bg: ["#0F6B5C", "#2E9C80"], row: "#07352D", rowOver: "#0F5145", ink: "#FFFFFF", surface: "#07352D", accent: "#FFB8D6", focus: "#FFB8D6", button: "#FFFFFF", onButton: "#0B4A3F",
       tiers: { S: ["#FF4B2B", "#fff"], A: ["#FFB8D6", "#5A0F33"], B: ["#FFF2BF", "#07352D"], C: ["#7CCBB5", "#07352D"], D: ["#2A6A5C", "#fff"] },
+    },
+  },
+  rescene: { name: "RESCENE", team: "girls", tile: ["linear-gradient(135deg, #F7C6D0, #C3D7F4)", "#3A2A40"], logo: ["logos/rescene.png", 0.974], soon: true,
+    look: {
+      color: "#FBE3E8", fonts: "Cormorant+Garamond:wght@700&family=Zen+Maru+Gothic:wght@500;700;900",
+      font: '700 {}px "Cormorant Garamond", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Sans", serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      shape: perfume, letter: 0.38, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#FBE3E8", "#E3ECFA"], row: "#FFFFFF", rowOver: "#FFF4F6", ink: "#3A2A40", surface: "#FFFFFF", accent: "#EE6F8C", focus: "#C9446A", button: "#3A2A40", onButton: "#FFFFFF",
+      tiers: { S: ["#EE6F8C", "#FFFFFF"], A: ["#F6B9C6", "#7A2840"], B: ["#B7D0F2", "#23406E"], C: ["#CBC3D8", "#4A3D5C"], D: ["#6B5A7C", "#FFFFFF"] },
     },
   },
   hearts2hearts: {
@@ -380,7 +391,7 @@ const root = document.documentElement, g = new URLSearchParams(location.search).
 const GEN = {
   3: ["twice", "redvelvet", "seventeen", "nctdream", "nct127"],
   4: ["newjeans", "straykids", "andteam", "ateez", "idle", "izone", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
-  5: ["boynextdoor", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
+  5: ["boynextdoor", "rescene", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
 };
 for (const [n, ids] of Object.entries(GEN)) for (const id of ids) GROUPS[id].gen = Number(n);
 // soon: true のグループは「準備中」として出す（表はできていて、公開のときに soon を消すだけ）
