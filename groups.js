@@ -2,6 +2,8 @@
 // 曲名は font（読みやすさ優先）、グループ名と段の印は display（ロゴに寄せた文字。なければ font）。
 // 並びはデビュー順。look があるグループだけ開ける。ないグループはホームの「準備中」に出る。
 (() => {
+// 丸にハートの耳（TWICE）
+const lovely = { path: ["M50 23A33 33 0 1 1 50 89A33 33 0 1 1 50 23Z", "M32.3 29.4C21.4 27.2 15.0 24.9 12.5 19.5C10.4 15.1 12.4 10.9 16.2 9.1C19.0 7.8 21.6 8.6 23.3 10.1C23.3 7.8 24.4 5.3 27.1 4.0C30.9 2.3 35.4 3.5 37.5 7.8C40.0 13.3 37.7 19.6 32.3 29.4Z", "M67.7 29.4C62.3 19.6 60.0 13.3 62.5 7.8C64.6 3.5 69.1 2.3 72.9 4.0C75.6 5.3 76.7 7.8 76.7 10.1C78.4 8.6 81.0 7.8 83.8 9.1C87.6 10.9 89.6 15.1 87.5 19.5C85.0 24.9 78.6 27.2 67.7 29.4Z"], shine: [["M24 44A33 33 0 0 1 76 44Z", 0.25]], letterY: 0.253, shift: "13cqw" };
 const heart = { path: "M50 90C18 66 3 48 3 28 3 13 14 3 27 3c10 0 18 5 23 14C55 8 63 3 73 3c13 0 24 10 24 25 0 20-15 38-47 62z", shine: [], letterY: 0.13, shift: "-2px" };
 // カットした宝石。shine は面の光り方 [形, 明るさ]
 const gem = {
@@ -191,6 +193,15 @@ window.GROUPS = {
       tiers: { S: ["#FF4F93", "#fff"], A: ["#FFB3D1", "#17246B"], B: ["#FFE23D", "#17246B"], C: ["#7CC8F2", "#17246B"], D: ["#17246B", "#fff"] },
     },
   },
+  twice: { name: "TWICE", team: "girls", tile: ["linear-gradient(135deg, #FF5FA2, #FCC89B)", "#FFFFFF"], logo: ["logos/twice.png", 0.898], soon: true,
+    look: {
+      color: "#FFE9EF", fonts: "Fredoka:wght@600;700&family=Zen+Maru+Gothic:wght@500;700;900",
+      font: '700 {}px "Fredoka", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Maru Gothic ProN", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
+      shape: lovely, letter: 0.34, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#FFE3EC", "#FFF1E4"], row: "#FFFFFF", rowOver: "#FFF0F5", ink: "#5A1F3A", surface: "#FFFFFF", accent: "#FF5FA2", focus: "#D8306F", button: "#FF5FA2", onButton: "#FFFFFF",
+      tiers: { S: ["#FF5FA2", "#FFFFFF"], A: ["#FCC89B", "#7A2E4A"], B: ["#FFD6E6", "#B0306A"], C: ["#CDBBC5", "#4A2A3A"], D: ["#5A2A44", "#FFFFFF"] },
+    },
+  },
   seventeen: { name: "SEVENTEEN", team: "boys", tile: ["linear-gradient(135deg, #F7CAC9, #92A8D1)", "#2E3B5C"], logo: ["logos/seventeen.png", 6.194], added: "2026-12-16",
     look: {
       color: "#FBEFF1", fonts: "Oswald:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
@@ -356,7 +367,7 @@ if (location.hash.startsWith("#move=")) {
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
 // 世代（ホームの絞り込み用）。分け方はファンの間でも意見が分かれるので、ここで決める
 const GEN = {
-  3: ["redvelvet", "seventeen", "nctdream", "nct127"],
+  3: ["twice", "redvelvet", "seventeen", "nctdream", "nct127"],
   4: ["newjeans", "straykids", "ateez", "idle", "izone", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
   5: ["boynextdoor", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
 };
