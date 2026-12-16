@@ -133,7 +133,7 @@ window.GROUPS = {
       tiers: { S: ["#FF3D78", "#fff"], A: ["#EFC987", "#3A0418"], B: ["#F7E7DF", "#3A0418"], C: ["#C98BA6", "#2B0312"], D: ["#7C4A63", "#fff"] },
     },
   },
-  nmixx: { name: "NMIXX", team: "girls", tile: ["#BFE6FA", "#0B2F5C"], logo: ["logos/nmixx.svg", 2.413], soon: true,
+  nmixx: { name: "NMIXX", team: "girls", tile: ["#BFE6FA", "#0B2F5C"], logo: ["logos/nmixx.svg", 2.413], added: "2026-12-16",
     look: {
       color: "#E8F6FF", fonts: "Plus+Jakarta+Sans:wght@800&family=Bungee&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '800 {}px "Plus Jakarta Sans", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Bungee", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -191,7 +191,7 @@ window.GROUPS = {
       tiers: { S: ["#FF4F93", "#fff"], A: ["#FFB3D1", "#17246B"], B: ["#FFE23D", "#17246B"], C: ["#7CC8F2", "#17246B"], D: ["#17246B", "#fff"] },
     },
   },
-  seventeen: { name: "SEVENTEEN", team: "boys", tile: ["linear-gradient(135deg, #F7CAC9, #92A8D1)", "#2E3B5C"], logo: ["logos/seventeen.png", 6.194], soon: true,
+  seventeen: { name: "SEVENTEEN", team: "boys", tile: ["linear-gradient(135deg, #F7CAC9, #92A8D1)", "#2E3B5C"], logo: ["logos/seventeen.png", 6.194], added: "2026-12-16",
     look: {
       color: "#FBEFF1", fonts: "Oswald:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '500 {}px "Oswald", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '700 {}px "Oswald", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -200,7 +200,7 @@ window.GROUPS = {
       tiers: { S: ["#E98FA0", "#FFFFFF"], A: ["#F7CAC9", "#2E3B5C"], B: ["#C5D3EC", "#2E3B5C"], C: ["#92A8D1", "#FFFFFF"], D: ["#5B6B8C", "#FFFFFF"] },
     },
   },
-  nctdream: { name: "NCT DREAM", team: "boys", tile: ["#1F7A3D", "#E4F06A"], logo: ["logos/nctdream.png", 1.673], soon: true,
+  nctdream: { name: "NCT DREAM", team: "boys", tile: ["#1F7A3D", "#E4F06A"], logo: ["logos/nctdream.png", 1.673], added: "2026-12-16",
     look: {
       color: "#1F7A3D", fonts: "Space+Grotesk:wght@700&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Space Grotesk", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Archivo Black", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
