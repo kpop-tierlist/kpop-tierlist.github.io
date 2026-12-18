@@ -187,7 +187,7 @@ window.GROUPS = {
       tiers: { S: ["#FF4B2B", "#fff"], A: ["#FFB8D6", "#5A0F33"], B: ["#FFF2BF", "#07352D"], C: ["#7CCBB5", "#07352D"], D: ["#2A6A5C", "#fff"] },
     },
   },
-  rescene: { name: "RESCENE", team: "girls", tile: ["linear-gradient(135deg, #F7C6D0, #C3D7F4)", "#3A2A40"], logo: ["logos/rescene.png", 0.974], added: "2026-12-19",
+  rescene: { name: "RESCENE", team: "girls", tile: ["linear-gradient(135deg, #F7C6D0, #C3D7F4)", "#3A2A40"], logo: ["logos/rescene.png", 0.974], added: "2026-12-18",
     look: {
       color: "#FBE3E8", fonts: "Cormorant+Garamond:wght@700&family=Zen+Maru+Gothic:wght@500;700;900",
       font: '700 {}px "Cormorant Garamond", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Sans", serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
@@ -206,7 +206,7 @@ window.GROUPS = {
       tiers: { S: ["#FF4F93", "#fff"], A: ["#FFB3D1", "#17246B"], B: ["#FFE23D", "#17246B"], C: ["#7CC8F2", "#17246B"], D: ["#17246B", "#fff"] },
     },
   },
-  twice: { name: "TWICE", team: "girls", tile: ["linear-gradient(135deg, #FF5FA2, #FCC89B)", "#FFFFFF"], logo: ["logos/twice.png", 0.898], added: "2026-12-19",
+  twice: { name: "TWICE", team: "girls", tile: ["linear-gradient(135deg, #FF5FA2, #FCC89B)", "#FFFFFF"], logo: ["logos/twice.png", 0.898], added: "2026-12-18",
     look: {
       color: "#FFE9EF", fonts: "Fredoka:wght@600;700&family=Zen+Maru+Gothic:wght@500;700;900",
       font: '700 {}px "Fredoka", "Zen Maru Gothic", "Apple SD Gothic Neo", "Hiragino Maru Gothic ProN", sans-serif', jp: '"Zen Maru Gothic", "Hiragino Maru Gothic ProN", sans-serif',
@@ -233,7 +233,7 @@ window.GROUPS = {
       tiers: { S: ["#C6F432", "#173D24"], A: ["#7BE0A0", "#173D24"], B: ["#F2F7D0", "#173D24"], C: ["#8FA596", "#173D24"], D: ["#4A7A57", "#E4F06A"] },
     },
   },
-  nct127: { name: "NCT 127", team: "boys", tile: ["#161616", "#E9D8B4"], logo: ["logos/nct127.png", 1.203], added: "2026-12-19",
+  nct127: { name: "NCT 127", team: "boys", tile: ["#161616", "#E9D8B4"], logo: ["logos/nct127.png", 1.203], added: "2026-12-18",
     look: {
       color: "#1C1C1C", fonts: "Inter:wght@700&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Inter", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Archivo Black", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -299,7 +299,7 @@ window.GROUPS = {
       tiers: { S: ["#D8232F", "#fff"], A: ["#E6C98F", "#161C2B"], B: ["#F3EEE2", "#161C2B"], C: ["#8E99B3", "#0D111C"], D: ["#465170", "#fff"] },
     },
   },
-  boynextdoor: { name: "BOYNEXTDOOR", team: "boys", tile: ["#FFD84A", "#1C1A14"], logo: ["logos/boynextdoor.svg", 0.933, 1.25], added: "2026-12-19",
+  boynextdoor: { name: "BOYNEXTDOOR", team: "boys", tile: ["#FFD84A", "#1C1A14"], logo: ["logos/boynextdoor.svg", 0.933, 1.25], added: "2026-12-18",
     look: {
       color: "#FFD84A", fonts: "Nunito:wght@800&family=Luckiest+Guy&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '800 {}px "Nunito", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Luckiest Guy", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
