@@ -10,8 +10,9 @@ const face = ({ tile: [bg, ink], logo: [src, ratio, zoom = 1] }) =>   // zoom：
 let gen = 0;                                                     // 0＝全部
 const pick = ([, g]) => !gen || g.gen === gen;
 const name = (id) => `style="view-transition-name:g-${id}"`;
-// 追加してから7日のあいだは、ロゴの右上に NEW を出す（added に公開した日を書く）
-const fresh = (g) => g.added && Date.now() - Date.parse(g.added + "T00:00:00+09:00") < 7 * 864e5;
+// いちばん新しく追加した日のグループだけ、7日のあいだロゴの右上に NEW を出す（added に公開した日を書く）
+const latest = Object.values(GROUPS).filter((g) => !g.soon && g.added).map((g) => g.added).sort().pop();
+const fresh = (g) => g.added && g.added === latest && Date.now() - Date.parse(g.added + "T00:00:00+09:00") < 7 * 864e5;
 const badge = (g) => fresh(g) ? `<b class="new">NEW</b>` : "";
 const cards = (team) => all.filter(([, g]) => g.look && g.team === team).filter(pick);
 const list = (key, items, cls = "") => items.length ? `<h3 style="view-transition-name:h-${key}">${say(key)}</h3><ul${cls}>${items.join("")}</ul>` : "";
