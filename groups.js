@@ -92,7 +92,7 @@ window.GROUPS = {
       tiers: { S: ["#C9A2FF", "#2A0F4F"], A: ["#9B5CF0", "#FFFFFF"], B: ["#F2E9FF", "#2A0F4F"], C: ["#8A7FA3", "#FFFFFF"], D: ["#5A4478", "#FFFFFF"] },
     },
   },
-  newjeans: { name: "NewJeans", team: "girls", tile: ["#DCEBFF", "#1D2F8F"], logo: ["logos/newjeans.png", 1.944, 1.45], soon: true,
+  newjeans: { name: "NewJeans", team: "girls", tile: ["#DCEBFF", "#1D2F8F"], logo: ["logos/newjeans.png", 1.944, 1.45], added: "2026-12-20",
     look: {
       color: "#EAF3FF", fonts: "Outfit:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '900 {}px "Outfit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -101,7 +101,7 @@ window.GROUPS = {
       tiers: { S: ["#1D2F8F", "#FFFFFF"], A: ["#4F7DF5", "#FFFFFF"], B: ["#9DC0FF", "#1D2F8F"], C: ["#D6E4FA", "#1D2F8F"], D: ["#7C88A8", "#FFFFFF"] },
     },
   },
-  izone: { name: "IZ*ONE", team: "girls", tile: ["linear-gradient(135deg, #F7A7C8, #B9A0EC)", "#FFFFFF"], logo: ["logos/izone.png", 2.446], soon: true,
+  izone: { name: "IZ*ONE", team: "girls", tile: ["linear-gradient(135deg, #F7A7C8, #B9A0EC)", "#FFFFFF"], logo: ["logos/izone.png", 2.446], added: "2026-12-20",
     look: {
       color: "#FFF0F7", fonts: "Quicksand:wght@700&family=Fredoka:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Quicksand", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '600 {}px "Fredoka", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -242,7 +242,7 @@ window.GROUPS = {
       tiers: { S: ["#6FE03C", "#111111"], A: ["#A9F07A", "#111111"], B: ["#D7F5C0", "#111111"], C: ["#5C7A55", "#F2E6CC"], D: ["#2F4A2B", "#F2E6CC"] },
     },
   },
-  andteam: { name: "&TEAM", team: "boys", tile: ["#161B2E", "#FFFFFF"], logo: ["logos/andteam.png", 4.6], soon: true,
+  andteam: { name: "&TEAM", team: "boys", tile: ["#161B2E", "#FFFFFF"], logo: ["logos/andteam.png", 4.6], added: "2026-12-20",
     look: {
       color: "#161B2E", fonts: "Barlow+Condensed:wght@700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '700 {}px "Barlow Condensed", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
@@ -261,7 +261,7 @@ window.GROUPS = {
       tiers: { S: ["#FF3140", "#fff"], A: ["#F0F0F3", "#141416"], B: ["#AEB0B8", "#141416"], C: ["#72757F", "#fff"], D: ["#3B3D45", "#fff"] },
     },
   },
-  ateez: { name: "ATEEZ", team: "boys", tile: ["#141414", "#FF5A1F"], logo: ["logos/ateez.png", 6.76], soon: true,
+  ateez: { name: "ATEEZ", team: "boys", tile: ["#141414", "#FF5A1F"], logo: ["logos/ateez.png", 6.76], added: "2026-12-20",
     look: {
       color: "#141414", fonts: "Kanit:ital,wght@0,500;1,800&family=Zen+Kaku+Gothic+New:wght@500;700;900",
       font: '500 {}px "Kanit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: 'italic 800 {}px "Kanit", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
