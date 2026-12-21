@@ -73,6 +73,19 @@ const trillion = { path: "M10.4 17.8 9.1 15.0 8.4 12.6 8.3 10.6 8.8 8.9 9.9 7.7 
 // ATEEZ：宝の地図の方位の星
 const compass = { path: "M48.9 2.1 49.4 0.9 50.0 0.5 50.6 0.9 51.1 2.1 58.1 21.7 58.7 23.1 59.3 24.1 59.9 24.7 60.6 24.9 69.8 25.7 70.4 25.8 70.9 26.1 71.2 26.6 71.3 27.2 72.1 36.4 72.3 37.1 72.9 37.7 73.9 38.3 75.3 38.9 94.9 45.9 96.1 46.4 96.5 47.0 96.1 47.6 94.9 48.1 75.3 55.1 73.9 55.7 72.9 56.3 72.3 56.9 72.1 57.6 71.3 66.8 71.2 67.4 70.9 67.9 70.4 68.2 69.8 68.3 60.6 69.1 59.9 69.3 59.3 69.9 58.7 70.9 58.1 72.3 51.1 91.9 50.6 93.1 50.0 93.5 49.4 93.1 48.9 91.9 41.9 72.3 41.3 70.9 40.7 69.9 40.1 69.3 39.4 69.1 30.2 68.3 29.6 68.2 29.1 67.9 28.8 67.4 28.7 66.8 27.9 57.6 27.7 56.9 27.1 56.3 26.1 55.7 24.7 55.1 5.1 48.1 3.9 47.6 3.5 47.0 3.9 46.4 5.1 45.9 24.7 38.9 26.1 38.3 27.1 37.7 27.7 37.1 27.9 36.4 28.7 27.2 28.8 26.6 29.1 26.1 29.6 25.8 30.2 25.7 39.4 24.9 40.1 24.7 40.7 24.1 41.3 23.1 41.9 21.7Z", shine: [["M29.7 41.6 29.9 40.8 30.2 40.0 30.5 39.2 30.8 38.5 31.2 37.7 31.5 37.0 31.9 36.3 32.4 35.6 32.8 34.9 33.3 34.3 33.8 33.6 34.3 33.0 34.9 32.4 35.5 31.8 36.1 31.3 36.7 30.7 37.4 30.2 38.0 29.8 38.7 29.3 39.4 28.9 40.1 28.5 40.8 28.1 41.6 27.8 42.3 27.4 43.1 27.2 43.9 26.9 44.7 26.7 45.5 26.5 46.3 26.3 47.1 26.2 47.6 30.2 47.0 30.3 46.3 30.4 45.7 30.6 45.0 30.7 44.4 30.9 43.8 31.2 43.2 31.4 42.6 31.7 42.0 32.0 41.4 32.3 40.8 32.7 40.3 33.0 39.8 33.4 39.2 33.8 38.7 34.3 38.2 34.7 37.8 35.2 37.3 35.7 36.9 36.2 36.5 36.7 36.1 37.2 35.7 37.8 35.4 38.3 35.0 38.9 34.7 39.5 34.5 40.1 34.2 40.7 34.0 41.3 33.8 42.0 33.6 42.6Z", 0.5]], letterY: 0.14, shift: "1.5cqw" };
 
+// 開いた扉（BTS。ファンクラブ ARMY のロゴ）。真ん中のすき間は上と下だけで、文字の後ろには通さない（優の直し）
+const doors = { path: "M48.8 0L4 14V78L48.8 92V71H51.2V92L96 78V14L51.2 0V21H48.8Z", shine: [["M48.8 0L4 14V30L48.8 16Z", 0.3], ["M51.2 0L96 14V30L51.2 16Z", 0.14]], letterY: 0.16, shift: "0" };
+// 六角形（EXO。ペンライトの形。面で光る）
+const hexagon = { path: "M26 4H74L98 46L74 88H26L2 46Z", shine: [["M26 4H74L50 46Z", 0.42], ["M26 4L50 46H2Z", 0.2], ["M98 46L74 88L50 46Z", -0.14], ["M26 88H74L50 46Z", -0.22]], letterY: 0.16, shift: "-2cqw" };
+// ハート（BLACKPINK。ペンライトのハートから）
+const loveHeart = { path: "M50.0 89.8C17.5 65.2 3.0 47.2 3.0 27.1C3.0 10.3 14.2 0.2 27.6 0.2C37.7 0.2 45.5 5.8 50.0 15.9C54.5 5.8 62.3 0.2 72.4 0.2C85.8 0.2 97.0 10.3 97.0 27.1C97.0 47.2 82.5 65.2 50.0 89.8Z", shine: [["M10 32Q11 6 32 5Q18 14 18 38z", 0.55]], letterY: 0.12, shift: "-4cqw" };
+// 肉球（MEOVV。ペンライトのボタンから）
+const paw = { path: ["M3 38A11 14 0 1 1 25 38A11 14 0 1 1 3 38Z", "M25 17A12 16 0 1 1 49 17A12 16 0 1 1 25 17Z", "M51 17A12 16 0 1 1 75 17A12 16 0 1 1 51 17Z", "M75 38A11 14 0 1 1 97 38A11 14 0 1 1 75 38Z", "M50 36C64 36 72 47 80 58C90 72 82 90 67 90C60 90 56 87 50 87S40 90 33 90C18 90 10 72 20 58C28 47 36 36 50 36Z"], shine: [["M29 14Q31 6 37 5Q33 10 33 18z", 0.5], ["M55 14Q57 6 63 5Q59 10 59 18z", 0.5]], letterY: 0.34, shift: "19cqw" };
+// ななめのスケートボード（KickFlip。ペンライトの中のスケボー）。車輪は濃くする
+const board = { path: ["M43.3 4.8L46.5 6.9Q49.7 8.9 47.7 12.1L43.2 19.3Q41.2 22.5 37.9 20.5L34.7 18.5Q31.5 16.5 33.5 13.3L38.0 6.0Q40.0 2.8 43.3 4.8Z", "M18.6 44.3L21.8 46.3Q25.0 48.3 23.0 51.5L18.5 58.8Q16.5 62.1 13.2 60.0L10.0 58.0Q6.8 56.0 8.8 52.7L13.3 45.5Q15.3 42.3 18.6 44.3Z", "M86.8 32.0L90.0 34.0Q93.2 36.0 91.2 39.3L86.7 46.5Q84.7 49.7 81.4 47.7L78.2 45.7Q75.0 43.7 77.0 40.5L81.5 33.2Q83.5 29.9 86.8 32.0Z", "M62.1 71.5L65.3 73.5Q68.5 75.5 66.5 78.7L62.0 86.0Q60.0 89.2 56.7 87.2L53.5 85.1Q50.3 83.1 52.3 79.9L56.8 72.7Q58.8 69.5 62.1 71.5Z", "M77.2 2.5C90.8 11.0 90.9 23.5 83.9 34.7L54.8 81.4C47.7 92.7 36.5 98.1 22.8 89.5C9.1 81.0 9.1 68.5 16.1 57.3L45.2 10.6C52.3 -0.7 63.5 -6.1 77.2 2.5Z"], shine: [["M43.3 4.8L44.0 5.3Q47.2 7.3 45.2 10.6L40.7 17.8Q38.7 21.0 35.5 19.0L34.7 18.5Q31.5 16.5 33.5 13.3L38.0 6.0Q40.0 2.8 43.3 4.8ZM18.6 44.3L19.4 44.8Q22.6 46.9 20.6 50.0L16.1 57.3Q14.1 60.5 10.9 58.4L10.0 58.0Q6.8 56.0 8.8 52.7L13.3 45.5Q15.3 42.3 18.6 44.3ZM89.1 33.6L90.0 34.0Q93.2 36.0 91.2 39.3L86.7 46.5Q84.7 49.7 81.4 47.7L80.6 47.2Q77.4 45.1 79.5 42.0L83.9 34.7Q85.9 31.5 89.1 33.6ZM64.5 73.0L65.3 73.5Q68.5 75.5 66.5 78.7L62.0 86.0Q60.0 89.2 56.7 87.2L56.0 86.7Q52.8 84.7 54.8 81.4L59.3 74.2Q61.3 71.0 64.5 73.0Z", -0.5], ["M46.6 19.2C54.7 6.3 62.4 1.1 70.6 4.0C61.3 8.2 55.4 15.8 49.4 25.5Z", 0.5]], letterY: 0.155, shift: "0" };
+// 普通の猫（SAY MY NAME。公式の猫のキャラクターから）
+const kitty = { path: ["M9 52L10 6Q11 0 16 3L39 19Q50 16 61 19L84 3Q89 0 90 6L91 52Z", "M4 54A46 38 0 1 1 96 54A46 38 0 1 1 4 54Z"], shine: [["M17 28L18 12L33 23Z", -0.22], ["M83 28L82 12L67 23Z", -0.22], ["M10 54Q12 34 30 26Q19 38 18 58z", 0.45]], letterY: 0.23, shift: "7cqw" };
+
 window.GROUPS = {
   redvelvet: { name: "Red Velvet", team: "girls", tile: ["#FFB7A8", "#4A0A14"], logo: ["logos/redvelvet.svg", 3.6, 1.2], added: "2026-12-16",
     look: {
@@ -81,6 +94,15 @@ window.GROUPS = {
       shape: bowRing, letter: 0.3, max: 0.19, maxSmall: 0.145, lead: 1.08,
       bg: ["#FFF1EC", "#FFD6CC"], row: "#FFF8F5", rowOver: "#FFFFFF", ink: "#4A0A14", surface: "#FFFFFF", accent: "#E8344E", focus: "#E8344E", button: "#4A0A14", onButton: "#FFF1EC",
       tiers: { S: ["#E8344E", "#4A0A14"], A: ["#FF8A7A", "#4A0A14"], B: ["#FFB59F", "#4A0A14"], C: ["#C9B3B0", "#4A0A14"], D: ["#6E2230", "#4A0A14"] },   // 文字は輪の中（背景の上）なので全部こげ茶
+    },
+  },
+  blackpink: { name: "BLACKPINK", team: "girls", tile: ["#141414", "#F598AF"], logo: ["logos/blackpink.svg", 4.461], added: "2026-12-21",
+    look: {
+      color: "#141414", fonts: "Jost:wght@700&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Jost", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Archivo Black", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: loveHeart, letter: 0.46, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#141414", "#3A1226"], row: "#1E1A1C", rowOver: "#33282D", ink: "#FFF0F6", surface: "#0E0D0E", accent: "#FF5FA8", focus: "#FF92C4", button: "#FF5FA8", onButton: "#141414",
+      tiers: { S: ["#FF5FA8", "#141414"], A: ["#FFA3CC", "#141414"], B: ["#FFFFFF", "#D81F72"], C: ["#8E8A90", "#141414"], D: ["#4A464C", "#fff"] },
     },
   },
   idle: { name: "i-dle", team: "girls", tile: ["#3B1E5C", "#F5EDFF"], logo: ["logos/idle.svg", 2.939], added: "2026-12-16",
@@ -178,6 +200,24 @@ window.GROUPS = {
       tiers: { S: ["#FF2A41", "#fff"], A: ["#FFC629", "#1C0205"], B: ["#FFFFFF", "#1C0205"], C: ["#C9868E", "#1C0205"], D: ["#5E2A31", "#fff"] },
     },
   },
+  meovv: { name: "MEOVV", team: "girls", tile: ["#F1EFEA", "#141414"], logo: ["logos/meovv.png", 4.545], added: "2026-12-21",
+    look: {
+      color: "#E4E0D8", fonts: "Jost:wght@600&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '600 {}px "Jost", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Archivo Black", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: paw, letter: 0.42, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#F1EFEA", "#D3CEC4"], row: "#FFFFFF", rowOver: "#F7F5F1", ink: "#1B1A19", surface: "#FFFFFF", accent: "#C41F34", focus: "#C41F34", button: "#141414", onButton: "#FFFFFF",
+      tiers: { S: ["#141414", "#fff"], A: ["#D7263D", "#fff"], B: ["#8C8C92", "#141414"], C: ["#C9C5BC", "#141414"], D: ["#5C5650", "#fff"] },
+    },
+  },
+  saymyname: { name: "SAY MY NAME", team: "girls", tile: ["#C8DAF2", "#5A3F9E"], logo: ["logos/saymyname.png", 5.618], added: "2026-12-21",
+    look: {
+      color: "#DCCBF7", fonts: "Nunito:wght@800&family=Lilita+One&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '800 {}px "Nunito", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Lilita One", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: kitty, letter: 0.46, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#EFE6FB", "#CFDFF7"], row: "#FFFFFF", rowOver: "#F8F4FE", ink: "#33205F", surface: "#FFFFFF", accent: "#6E4FB3", focus: "#6E4FB3", button: "#6E4FB3", onButton: "#FFFFFF",
+      tiers: { S: ["#6E4FB3", "#fff"], A: ["#B79BEB", "#2C1A57"], B: ["#F6A9CC", "#4A1435"], C: ["#F7EE86", "#2C1A57"], D: ["#A7C8EE", "#16325C"] },
+    },
+  },
   izna: { name: "izna", team: "girls", tile: ["#0F6B5C", "#FFFFFF"], logo: ["logos/izna.svg", 1.433],
     look: {
       color: "#0F6B5C", fonts: "Poppins:wght@600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900",
@@ -213,6 +253,24 @@ window.GROUPS = {
       shape: lovely, letter: 0.34, max: 0.19, maxSmall: 0.145, lead: 1.08,
       bg: ["#FFE3EC", "#FFF1E4"], row: "#FFFFFF", rowOver: "#FFF0F5", ink: "#5A1F3A", surface: "#FFFFFF", accent: "#FF5FA2", focus: "#D8306F", button: "#FF5FA2", onButton: "#FFFFFF",
       tiers: { S: ["#FF5FA2", "#FFFFFF"], A: ["#FCC89B", "#7A2E4A"], B: ["#FFD6E6", "#B0306A"], C: ["#CDBBC5", "#4A2A3A"], D: ["#5A2A44", "#FFFFFF"] },
+    },
+  },
+  exo: { name: "EXO", team: "boys", tile: ["#15181E", "#E3E8EE"], logo: ["logos/exo.png", 1.132], added: "2026-12-21",
+    look: {
+      color: "#15181E", fonts: "Exo+2:wght@700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Exo 2", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '900 {}px "Exo 2", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: hexagon, letter: 0.46, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#15181E", "#2B323D"], row: "#1D222A", rowOver: "#2A313C", ink: "#EEF2F6", surface: "#0F1216", accent: "#63D2D6", focus: "#8FE4E7", button: "#E3E8EE", onButton: "#15181E",
+      tiers: { S: ["#E3E8EE", "#15181E"], A: ["#63D2D6", "#0B2A2C"], B: ["#8D9BB0", "#10151C"], C: ["#5B6574", "#fff"], D: ["#363D48", "#fff"] },
+    },
+  },
+  bts: { name: "BTS", team: "boys", tile: ["#2A1650", "#FFFFFF"], logo: ["logos/bts.svg", 0.471, 1.15], added: "2026-12-21",
+    look: {
+      color: "#2A1650", fonts: "Montserrat:wght@700&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '700 {}px "Montserrat", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Archivo Black", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: doors, letter: 0.46, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#1B1033", "#3A1E70"], row: "#24153F", rowOver: "#342058", ink: "#F6F0FF", surface: "#180D2C", accent: "#B794F6", focus: "#D3BCFF", button: "#7B3FE4", onButton: "#FFFFFF",
+      tiers: { S: ["#7B3FE4", "#fff"], A: ["#B794F6", "#1B1033"], B: ["#F2C14E", "#1B1033"], C: ["#D9D3E6", "#1B1033"], D: ["#6A6280", "#fff"] },
     },
   },
   seventeen: { name: "SEVENTEEN", team: "boys", tile: ["linear-gradient(135deg, #F7CAC9, #92A8D1)", "#2E3B5C"], logo: ["logos/seventeen.png", 6.194], added: "2026-12-16",
@@ -346,6 +404,15 @@ window.GROUPS = {
       tiers: { S: ["#1FB24A", "#fff"], A: ["#FFE03D", "#123A12"], B: ["#FFB8D4", "#123A12"], C: ["#A9DDF0", "#123A12"], D: ["#123A12", "#fff"] },
     },
   },
+  kickflip: { name: "KickFlip", team: "boys", tile: ["#1E63D6", "#FFFFFF"], logo: ["logos/kickflip.png", 1.32], added: "2026-12-21",
+    look: {
+      color: "#BFDCF7", fonts: "Rubik:wght@600&family=Archivo+Black&family=Zen+Kaku+Gothic+New:wght@500;700;900",
+      font: '600 {}px "Rubik", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', display: '400 {}px "Archivo Black", "Zen Kaku Gothic New", "Apple SD Gothic Neo", "Hiragino Sans", sans-serif', jp: '"Zen Kaku Gothic New", "Hiragino Sans", sans-serif',
+      shape: board, letter: 0.42, max: 0.19, maxSmall: 0.145, lead: 1.08,
+      bg: ["#DCEBFA", "#A9CFF5"], row: "#FFFFFF", rowOver: "#EFF6FD", ink: "#0C2248", surface: "#FFFFFF", accent: "#1E63D6", focus: "#1E63D6", button: "#1E63D6", onButton: "#FFFFFF",
+      tiers: { S: ["#1E63D6", "#fff"], A: ["#6FB0F2", "#0C2248"], B: ["#F6DE4B", "#0C2248"], C: ["#DDE6F0", "#0C2248"], D: ["#7E8FA6", "#0C2248"] },
+    },
+  },
   cortis: {
     name: "CORTIS", team: "boys", tile: ["#D9DEE3", "#15171A"], logo: ["logos/cortis.svg", 4.785],
     look: {
@@ -389,9 +456,9 @@ if (location.hash.startsWith("#move=")) {
 const root = document.documentElement, g = new URLSearchParams(location.search).get("g");
 // 世代（ホームの絞り込み用）。分け方はファンの間でも意見が分かれるので、ここで決める
 const GEN = {
-  3: ["twice", "redvelvet", "seventeen", "nctdream", "nct127"],
+  3: ["exo", "bts", "twice", "blackpink", "redvelvet", "seventeen", "nctdream", "nct127"],
   4: ["newjeans", "straykids", "andteam", "ateez", "idle", "izone", "itzy", "txt", "treasure", "aespa", "enhypen", "ive", "nmixx", "lesserafim"],
-  5: ["boynextdoor", "rescene", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
+  5: ["meovv", "saymyname", "kickflip", "boynextdoor", "rescene", "zerobaseone", "riize", "tws", "illit", "babymonster", "nctwish", "izna", "kiiikiii", "hearts2hearts", "cortis", "alphadriveone"],
 };
 for (const [n, ids] of Object.entries(GEN)) for (const id of ids) GROUPS[id].gen = Number(n);
 // soon: true のグループは「準備中」として出す（表はできていて、公開のときに soon を消すだけ）
